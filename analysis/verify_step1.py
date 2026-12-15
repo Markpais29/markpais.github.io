@@ -43,10 +43,23 @@ def sample_part(part, n):
         pts = np.zeros((1, 3))
     elif t == "box":
         pts = (RNG.random((n, 3)) - 0.5) * np.array(s["size"])
-        if "yaw_deg" in s:
-            a = math.radians(s["yaw_deg"])
-            rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-            pts = pts @ rz.T
+        if "R" in s:
+            pts = pts @ np.array(s["R"]).T
+    elif t == "revolved":  # polygon (rho, w) revolved about the given body axis; sample density ~ rho
+        from matplotlib.path import Path as MPath
+        poly = np.array(s["poly"])
+        r2 = (poly[:, 0].min() ** 2, poly[:, 0].max() ** 2)
+        w_lim = (poly[:, 1].min(), poly[:, 1].max())
+        path, got = MPath(poly), []
+        while sum(len(g_) for g_ in got) < n:
+            rho = np.sqrt(r2[0] + RNG.random(n) * (r2[1] - r2[0]))
+            w = w_lim[0] + RNG.random(n) * (w_lim[1] - w_lim[0])
+            keep = path.contains_points(np.c_[rho, w])
+            got.append(np.c_[rho[keep], w[keep]])
+        rw = np.vstack(got)[:n]
+        th = RNG.random(len(rw)) * 2 * math.pi
+        a, b = rw[:, 0] * np.cos(th), rw[:, 0] * np.sin(th)
+        pts = {"y": np.c_[a, rw[:, 1], b], "z": np.c_[a, b, rw[:, 1]], "x": np.c_[rw[:, 1], a, b]}[s["axis"]]
     elif t == "cylinder":
         r = np.sqrt(s["r_in"] ** 2 + RNG.random(n) * (s["r_out"] ** 2 - s["r_in"] ** 2))
         th = RNG.random(n) * 2 * math.pi
@@ -253,84 +266,102 @@ def plots():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, Rectangle
+    from matplotlib.patches import Circle, Rectangle, Polygon
 
     geo, pr, gr = SPECS["geometry"], SPECS["propulsion"], SPECS["ground"]
     X, Y = geo["wheelbase"]["x_m"], geo["wheelbase"]["y_m"]
     rp, R, Rin = geo["prop"]["radius_m"], geo["hoop"]["outer_radius_m"], geo["hoop"]["rim_inner_radius_m"]
     w = geo["hoop"]["rim_width_m"]
     mm = 1000
+    th = math.radians(geo["rest_pose"]["pitch_deg"])
+    h0 = geo["rest_pose"]["origin_height_m"]
+    Ry = np.array([[math.cos(th), 0, math.sin(th)], [0, 1, 0], [-math.sin(th), 0, math.cos(th)]])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6))
+    def world(p):
+        return Ry @ np.asarray(p, float) + np.array([0, 0, h0])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
     for p in SPECS["conventions"]["motors"]:
         x, y = p["x_m"] * mm, p["y_m"] * mm
         ax1.add_patch(Circle((y, x), rp * mm, fill=False, ls="--", color="tab:blue"))
         ax1.add_patch(Rectangle((y - w / 2 * mm, x - R * mm), w * mm, 2 * R * mm, color="tab:orange", alpha=0.6))
-        ax1.annotate(f"{p['motor']} {p['spin']}", (y, x), ha="center", va="center", fontsize=9)
+        ax1.annotate(f"{p['motor']} {p['spin']}\nz {p['z_m'] * mm:+.1f}", (y, x), ha="center", va="center", fontsize=8)
         ax1.plot([0, y], [0, x], color="0.3", lw=4, alpha=0.5)
-    cp = SPECS["inputs"]["center_plate"]["value"]
+    cp = geo["center_plate_m"]
     ax1.add_patch(Rectangle((-cp[1] / 2 * mm, -cp[0] / 2 * mm), cp[1] * mm, cp[0] * mm, color="0.2", alpha=0.7))
-    bs = SPECS["inputs"]["batt_size"]["value"]
+    bs = geo["battery_size_m"]
     ax1.add_patch(Rectangle((-bs[1] / 2 * mm, -bs[0] / 2 * mm), bs[1] * mm, bs[0] * mm, color="tab:red", alpha=0.5))
-    ax1.set_xlim(170, -170)  # +y (left) drawn on the left when looking down with x up
-    ax1.set_ylim(-170, 170)
+    ax1.set_xlim(170, -170); ax1.set_ylim(-170, 170)
     ax1.set_aspect("equal"); ax1.grid(alpha=0.3)
     ax1.set_xlabel("y (mm, +left)"); ax1.set_ylabel("x (mm, +forward)")
     ax1.set_title("Top view: props (dashed), hoops edge-on (orange), battery (red)")
 
-    h0 = geo["rest_pose"]["origin_height_m"]
-    for sx in (-1, 1):
-        ax2.add_patch(Circle((sx * X * mm, h0 * mm), R * mm, fill=False, color="tab:orange", lw=3))
-        ax2.add_patch(Circle((sx * X * mm, h0 * mm), Rin * mm, fill=False, color="tab:orange", lw=1))
-        ax2.plot([(sx * X - rp) * mm, (sx * X + rp) * mm], [h0 * mm, h0 * mm], color="tab:blue", lw=2)
-    z = geo["z_levels_m"]
-    ax2.add_patch(Rectangle((-cp[0] / 2 * mm, (h0 + z["arm_bottom"]) * mm), cp[0] * mm,
-                            (z["top_plate_centre"] - z["arm_bottom"]) * mm, color="0.2", alpha=0.7))
-    ax2.add_patch(Rectangle((-bs[0] / 2 * mm, (h0 + z["battery_centre"] - bs[2] / 2) * mm), bs[0] * mm, bs[2] * mm,
-                            color="tab:red", alpha=0.5))
+    # side view in the 8 deg stance (world frame), left side rotors
+    for p in SPECS["conventions"]["motors"]:
+        if p["y_m"] < 0:
+            continue
+        c = world([p["x_m"], p["y_m"], p["z_m"]])
+        ax2.add_patch(Circle((c[0] * mm, c[2] * mm), R * mm, fill=False, color="tab:orange", lw=3))
+        ax2.add_patch(Circle((c[0] * mm, c[2] * mm), Rin * mm, fill=False, color="tab:orange", lw=1))
+        a, b = world([p["x_m"] - rp, p["y_m"], p["z_m"]]), world([p["x_m"] + rp, p["y_m"], p["z_m"]])
+        ax2.plot([a[0] * mm, b[0] * mm], [a[2] * mm, b[2] * mm], color="tab:blue", lw=2)
+        cr = geo["cradle"]
+        g_ = math.radians(cr["station_angle_deg"])
+        for sx in (-1, 1):
+            for rr, col in ((cr["support_roller_radius_from_hub_m"], "tab:green"), (cr["keeper_roller_radius_from_hub_m"], "tab:purple")):
+                q = world([p["x_m"] + sx * rr * math.sin(g_), p["y_m"], p["z_m"] - rr * math.cos(g_)])
+                ax2.add_patch(Circle((q[0] * mm, q[2] * mm), cr["roller"]["radius_m"] * mm, color=col))
+    zl = geo["z_levels_body_m"]
+    box = [world([sx * cp[0] / 2, 0, z]) for sx, z in ((-1, zl["centre_plate_bottom"]), (1, zl["centre_plate_bottom"]),
+                                                       (1, zl["top_plate_centre"]), (-1, zl["top_plate_centre"]))]
+    ax2.add_patch(Polygon([(q[0] * mm, q[2] * mm) for q in box], color="0.2", alpha=0.7))
+    bz0, bz1 = zl["battery_centre"] - bs[2] / 2, zl["battery_centre"] + bs[2] / 2
+    bat = [world([sx * bs[0] / 2, 0, z]) for sx, z in ((-1, bz0), (1, bz0), (1, bz1), (-1, bz1))]
+    ax2.add_patch(Polygon([(q[0] * mm, q[2] * mm) for q in bat], color="tab:red", alpha=0.5))
     cam = geo["camera"]
-    cx, cz = cam["position_m"][0] * mm, (h0 + cam["lens_z_m"]) * mm
+    lens = world([cam["position_m"][0], 0, cam["lens_z_m"]])
     half = math.radians(cam["clear_cone_half_angle_deg"])
-    ax2.fill([cx, cx - cz * math.tan(half), cx + cz * math.tan(half)], [cz, 0, 0], color="tab:green", alpha=0.15)
+    axis = Ry @ np.array([0, 0, -1.0])
+    for sgn in (-1, 1):
+        ang = math.atan2(axis[0], -axis[2]) + sgn * half
+        L_ = lens[2] / math.cos(ang) if abs(math.cos(ang)) > 1e-6 else 0
+        ax2.plot([lens[0] * mm, (lens[0] + L_ * math.sin(ang)) * mm], [lens[2] * mm, 0], color="tab:green", lw=1)
     ax2.axhline(0, color="k")
-    cg = SPECS["mass_properties"]["cg_body_m"]
-    ax2.plot(cg[0] * mm, (h0 + cg[2]) * mm, "k+", ms=14, mew=2)
-    ax2.annotate(f"ground clearance {geo['rest_pose']['fuselage_ground_clearance_m'] * mm:.1f} mm",
-                 (cx + 5, cz / 2), fontsize=9)
+    cg = world(SPECS["mass_properties"]["cg_body_m"])
+    ax2.plot(cg[0] * mm, cg[2] * mm, "k+", ms=14, mew=2)
+    ax2.annotate(f"stance {geo['rest_pose']['pitch_deg']:.0f} deg nose-down\nfuselage clearance {geo['rest_pose']['fuselage_ground_clearance_m'] * mm:.1f} mm",
+                 (-160, 150), fontsize=9)
     ax2.set_aspect("equal"); ax2.grid(alpha=0.3)
     ax2.set_xlim(-170, 170); ax2.set_ylim(-10, 170)
-    ax2.set_xlabel("x (mm, +forward)"); ax2.set_ylabel("height above ground (mm)")
-    ax2.set_title("Side view at rest: hoops (orange), props (blue), CG (+), camera cone (green)")
+    ax2.set_xlabel("x (mm, +forward, world)"); ax2.set_ylabel("height above ground (mm)")
+    ax2.set_title("Left side in the stance: hoops, props, support (green) and keeper (purple) rollers")
     fig.tight_layout(); fig.savefig(OUT / "step1_layout.png", dpi=130); plt.close(fig)
 
     kT = pr["kT_N_per_rad_s2"]
-    w = np.linspace(0, pr["natural_full_throttle"]["omega_rad_s"], 300)
+    wv = np.linspace(0, pr["natural_full_throttle"]["omega_rad_s"], 300)
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(w, 4 * kT * w**2 / SPECS["mass_budget"]["weight_n"], label="total thrust / weight")
+    ax.plot(wv, 4 * kT * wv**2 / SPECS["mass_budget"]["weight_n"], label="total thrust / weight")
     for val, lab, col in ((pr["hover_omega_rad_s"], "hover", "tab:green"), (pr["maxVelocity_rad_s"], "maxVelocity (TWR 2.6)", "tab:red"),
                           (gr["locked_operating_point"]["omega_rad_s"], "rolling, 27.5% lift", "tab:orange")):
         ax.axvline(val, color=col, ls="--", label=f"{lab}: {val:.0f} rad/s")
     ax.axhline(1, color="k", lw=0.8)
+    ax.axvspan(pr["maxVelocity_rad_s"], wv[-1], color="0.85")
     ax.set_xlabel("rotor speed ω (rad/s)"); ax.set_ylabel("thrust-to-weight")
-    ax.set_title("Toroidal 5-inch prop on 2207 1950KV: T = kT·ω² (grey area = above the cap)")
-    ax.axvspan(pr["maxVelocity_rad_s"], w[-1], color="0.85")
+    ax.set_title("Toroidal 5-inch prop on 2207 1950KV: T = kT·ω² (grey = above the cap)")
     ax.legend(); ax.grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(OUT / "step1_thrust_model.png", dpi=130); plt.close(fig)
 
-    weight = SPECS["mass_budget"]["weight_n"]
-    crr = gr["crr"]; rho = SPECS["inputs"]["rho_air"]["value"]; cda = geo["frontal_cda_m2"]
-    lam = np.linspace(0.1, 0.6, 200)
+    st = gr["stance_table"]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5))
-    for v in (0, 2, 4):
-        d = 0.5 * rho * cda * v**2
-        a1.plot(lam * 100, np.degrees(np.arctan((crr * (1 - lam) * weight + d) / (lam * weight))), label=f"{v} m/s")
+    a1.plot([r["lift_fraction"] * 100 for r in st], [r["accel_m_s2"] for r in st], "o-", label="accel from rest (m/s²)")
+    a1.plot([r["lift_fraction"] * 100 for r in st], [r["top_speed_m_s"] for r in st], "s-", label="top speed (m/s)")
     a1.axvspan(25, 30, color="tab:orange", alpha=0.15, label="target 25-30% lift")
-    a1.set_xlabel("lift fraction λ (%)"); a1.set_ylabel("required thrust tilt θ (deg)")
-    a1.set_title("Tilt needed to hold speed against rolling resistance + drag"); a1.legend(); a1.grid(alpha=0.3)
-    rows = [r for r in gr["tilt_table"] if abs(r["lift_fraction"] - 0.275) < 1e-9 and r["accel_m_s2"] == 0]
-    a2.plot([r["speed_m_s"] for r in rows], [r["tilt_deg"] for r in rows], "o-")
-    a2.set_xlabel("speed (m/s)"); a2.set_ylabel("tilt θ (deg) at λ = 27.5%")
-    a2.set_title("Locked lift fraction: tilt vs speed"); a2.grid(alpha=0.3)
+    a1.set_xlabel("lift fraction λ (%)"); a1.set_title("8° stance: acceleration and top speed vs lift")
+    a1.legend(); a1.grid(alpha=0.3)
+    ct = gr["cruise_table"]
+    a2.plot([r["speed_m_s"] for r in ct], [r["lift_fraction"] * 100 for r in ct], "o-", label="λ needed (%)")
+    a2.plot([r["speed_m_s"] for r in ct], [r["throttle_thrust_normalized"] * 100 for r in ct], "s-", label="throttle (%)")
+    a2.set_xlabel("steady speed (m/s)"); a2.set_title("8° stance: steady cruise"); a2.legend(); a2.grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(OUT / "step1_rolling.png", dpi=130); plt.close(fig)
 
 
@@ -378,10 +409,10 @@ def main():
             t = next(tt for tt in bench["tests"] if tt["name"] == k)
             expected = np.linalg.solve(i_mat, np.array(t["wrench"][1:]))
             meas = np.array(raw[k]["angular_accel"])
-            e = (meas[idx] - expected[idx]) / expected[idx]
-            cross = max(abs(meas[j]) for j in range(3) if j != idx)
-            add(f"Webots {k} torque → α{'xyz'[idx]}", f"{expected[idx]:+.4f} rad/s²", f"{meas[idx]:+.4f} rad/s²",
-                f"{e * 100:+.2f}%, cross-axis {cross:.3f}", abs(e) < 0.02 and np.sign(meas[idx]) == np.sign(expected[idx]))
+            e = np.linalg.norm(meas - expected) / np.linalg.norm(expected)  # full vector, incl. product-of-inertia coupling
+            add(f"Webots {k} torque → α = I⁻¹τ (3 axes)", str([round(float(x), 4) for x in expected]) + " rad/s²",
+                str([round(float(x), 4) for x in meas]) + " rad/s²", f"{e * 100:.2f}% (vector)",
+                e < 0.02 and np.sign(meas[idx]) == np.sign(expected[idx]))
             gy = raw[k]["gyro_end"][idx]
             add(f"Webots Gyro sign on {k}", "same sign as α", f"{gy:+.4f} rad/s", "", np.sign(gy) == np.sign(expected[idx]))
         for c in bench["raw"]["imu"]:

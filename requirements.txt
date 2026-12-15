@@ -1,0 +1,6 @@
+# Python packages for docs/derive_specs.py, analysis/verify_step1.py and cad/generate_parts.py
+numpy>=2.0
+matplotlib>=3.8
+scipy>=1.11
+trimesh>=4.0
+manifold3d>=3.0

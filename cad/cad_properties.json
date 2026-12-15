@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-15",
+  "generator": "cad/generate_parts.py",
+  "units": "metres in STL; mm in *_mm fields",
+  "spec_version": "1.1.0",
+  "files": [
+    "rolling_hoop.stl",
+    "rotor_cradle.stl",
+    "toroidal_prop_ccw.stl",
+    "toroidal_prop_cw.stl",
+    "central_frame.stl",
+    "rolling_hoop_rim_cf.stl",
+    "rolling_hoop_tread_tpu.stl"
+  ],
+  "reloaded_stl_watertight": {
+    "rolling_hoop.stl": true,
+    "rotor_cradle.stl": true,
+    "toroidal_prop_ccw.stl": true,
+    "toroidal_prop_cw.stl": true,
+    "central_frame.stl": true,
+    "rolling_hoop_rim_cf.stl": true,
+    "rolling_hoop_tread_tpu.stl": true
+  },
+  "part_frames": {
+    "rolling_hoop.stl": "origin = hoop centre = rotor hub; hoop axis +y; free to spin about y (rim and tread fused)",
+    "rolling_hoop_rim_cf.stl / rolling_hoop_tread_tpu.stl": "same frame, one material each (for two-material manufacturing)",
+    "rotor_cradle.stl": "origin = rotor hub; webs on +y (outboard for left rotors M3, M4); right rotors M1, M2 use it rotated 180 deg about z",
+    "toroidal_prop_ccw.stl": "origin = hub centre; spin axis +z; CCW seen from above (M1, M3)",
+    "toroidal_prop_cw.stl": "mirror image (M2, M4)",
+    "central_frame.stl": "body frame (origin = centroid of the 4 hub centres)"
+  },
+  "parts": {
+    "rolling_hoop (rim + tread)": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 61920,
+      "volume_m3": 1.0487299885423288e-05,
+      "bbox_min_m": [
+        -0.075,
+        -0.004,
+        -0.075
+      ],
+      "bbox_max_m": [
+        0.075,
+        0.004,
+        0.075
+      ],
+      "bbox_size_m": [
+        0.15,
+        0.008,
+        0.15
+      ],
+      "material_density": null,
+      "material_mass_kg": null,
+      "spec_mass_kg": 0.01450507,
+      "mass_used_kg": 0.01450507,
+      "com_m": [
+        -2.220446049250313e-19,
+        -5.781562535698191e-20,
+        -1.4155343563970745e-18
+      ],
+      "inertia_kg_m2": [
+        [
+          3.879770817653155e-05,
+          8.114500000048818e-23,
+          -4.8749780524069916e-21
+        ],
+        [
+          8.114500000048818e-23,
+          7.74460802275931e-05,
+          -8.975801924615837e-24
+        ],
+        [
+          -4.8749780524069916e-21,
+          -8.975801924615837e-24,
+          3.879770817653155e-05
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        3.879770817653155e-05,
+        3.8797708176531564e-05,
+        7.744608022759315e-05
+      ],
+      "spec_vs_material_mass_pct": null,
+      "note": "inertia = CF rim + TPU tread, each at its own spec mass"
+    },
+    "rolling_hoop: CF rim": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 17280,
+      "volume_m3": 5.3391338740392525e-06,
+      "bbox_min_m": [
+        -0.0738,
+        -0.004,
+        -0.0738
+      ],
+      "bbox_max_m": [
+        0.0738,
+        0.004,
+        0.0738
+      ],
+      "bbox_size_m": [
+        0.1476,
+        0.008,
+        0.1476
+      ],
+      "material_density": 1550.0,
+      "material_mass_kg": 0.008275657504760841,
+      "spec_mass_kg": 0.00827576,
+      "mass_used_kg": 0.00827576,
+      "com_m": [
+        2.5701663020072375e-17,
+        -1.1356332609117388e-19,
+        -9.492406860545089e-18
+      ],
+      "inertia_kg_m2": [
+        [
+          2.17748391282694e-05,
+          -1.4423611686517665e-22,
+          -2.874624347022431e-21
+        ],
+        [
+          -1.4423611686517665e-22,
+          4.343757729181267e-05,
+          4.150779447868621e-25
+        ],
+        [
+          -2.874624347022431e-21,
+          4.150779447868621e-25,
+          2.17748391282694e-05
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        2.17748391282694e-05,
+        2.1774839128269408e-05,
+        4.3437577291812685e-05
+      ],
+      "spec_vs_material_mass_pct": -0.001238499414657479
+    },
+    "rolling_hoop: TPU tread": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 50400,
+      "volume_m3": 5.1481660113840385e-06,
+      "bbox_min_m": [
+        -0.075,
+        -0.0032,
+        -0.075
+      ],
+      "bbox_max_m": [
+        0.075,
+        0.0032,
+        0.075
+      ],
+      "bbox_size_m": [
+        0.15,
+        0.0064,
+        0.15
+      ],
+      "material_density": 1210.0,
+      "material_mass_kg": 0.0062292808737746865,
+      "spec_mass_kg": 0.00622931,
+      "mass_used_kg": 0.00622931,
+      "com_m": [
+        2.758904216193514e-17,
+        0.0,
+        1.1921019726912618e-17
+      ],
+      "inertia_kg_m2": [
+        [
+          1.7022869048262146e-05,
+          2.2538111686566483e-22,
+          -2.000353705384561e-21
+        ],
+        [
+          2.2538111686566483e-22,
+          3.400850293578042e-05,
+          -9.3908798694027e-24
+        ],
+        [
+          -2.000353705384561e-21,
+          -9.3908798694027e-24,
+          1.7022869048262146e-05
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        1.702286904826214e-05,
+        1.7022869048262146e-05,
+        3.4008502935780415e-05
+      ],
+      "spec_vs_material_mass_pct": -0.0004675674402654373
+    },
+    "rotor_cradle": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 1476,
+      "volume_m3": 3.042422434176133e-06,
+      "bbox_min_m": [
+        -0.07151673320585274,
+        -0.011,
+        -0.03943099327218513
+      ],
+      "bbox_max_m": [
+        0.07151673320585274,
+        0.011,
+        -0.029
+      ],
+      "bbox_size_m": [
+        0.14303346641170547,
+        0.022,
+        0.010430993272185133
+      ],
+      "material_density": 1150.0,
+      "material_mass_kg": 0.003498785799302553,
+      "spec_mass_kg": 0.003,
+      "mass_used_kg": 0.003,
+      "com_m": [
+        -1.5943342893371533e-18,
+        0.004101848644047614,
+        -0.03183485774970108
+      ],
+      "inertia_kg_m2": [
+        [
+          9.2548121124762e-08,
+          3.4428778579900845e-23,
+          -1.355594978931406e-23
+        ],
+        [
+          3.4428778579900845e-23,
+          3.851189746754982e-06,
+          9.592691087160904e-09
+        ],
+        [
+          -1.355594978931406e-23,
+          9.592691087160904e-09,
+          3.9208779101596764e-06
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        9.2548121124762e-08,
+        3.849893411304597e-06,
+        3.922174245610063e-06
+      ],
+      "spec_vs_material_mass_pct": 16.626193310085103
+    },
+    "toroidal_prop_ccw": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 44724,
+      "volume_m3": 4.930272371792894e-06,
+      "bbox_min_m": [
+        -0.04626394653320313,
+        -0.05111932373046875,
+        -0.0045
+      ],
+      "bbox_max_m": [
+        0.06235713577270508,
+        0.06131540679931641,
+        0.0045
+      ],
+      "bbox_size_m": [
+        0.10862108230590821,
+        0.11243473052978516,
+        0.009
+      ],
+      "material_density": 1150.0,
+      "material_mass_kg": 0.005669813227561828,
+      "spec_mass_kg": 0.00586216,
+      "mass_used_kg": 0.00586216,
+      "com_m": [
+        -7.020147041458813e-11,
+        -6.139360797519089e-11,
+        4.606128320040681e-05
+      ],
+      "inertia_kg_m2": [
+        [
+          2.819825774198276e-06,
+          -2.241846896360151e-14,
+          8.465550955348885e-16
+        ],
+        [
+          -2.241846896360151e-14,
+          2.8198257798207738e-06,
+          1.1053045613824748e-15
+        ],
+        [
+          8.465550955348885e-16,
+          1.1053045613824748e-15,
+          5.583620428260381e-06
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        2.8198257544154804e-06,
+        2.8198257996035705e-06,
+        5.5836204282603815e-06
+      ],
+      "spec_vs_material_mass_pct": -3.2811586930102887
+    },
+    "toroidal_prop_cw": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 44724,
+      "volume_m3": 4.930272371792894e-06,
+      "bbox_min_m": [
+        -0.04626394653320313,
+        -0.06131540679931641,
+        -0.0045
+      ],
+      "bbox_max_m": [
+        0.06235713577270508,
+        0.05111932373046875,
+        0.0045
+      ],
+      "bbox_size_m": [
+        0.10862108230590821,
+        0.11243473052978516,
+        0.009
+      ],
+      "material_density": 1150.0,
+      "material_mass_kg": 0.005669813227561828,
+      "spec_mass_kg": 0.00586216,
+      "mass_used_kg": 0.00586216,
+      "com_m": [
+        -7.020147041458813e-11,
+        6.139360797519089e-11,
+        4.606128320040681e-05
+      ],
+      "inertia_kg_m2": [
+        [
+          2.819825774198276e-06,
+          2.2418469110672103e-14,
+          8.465550955348885e-16
+        ],
+        [
+          2.2418469110672103e-14,
+          2.8198257798207733e-06,
+          -1.1053045613824748e-15
+        ],
+        [
+          8.465550955348885e-16,
+          -1.1053045613824748e-15,
+          5.583620428260381e-06
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        2.819825754415479e-06,
+        2.8198257996035696e-06,
+        5.5836204282603815e-06
+      ],
+      "spec_vs_material_mass_pct": -3.2811586930102887
+    },
+    "central_frame": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 2788,
+      "volume_m3": 5.786058210631704e-05,
+      "bbox_min_m": [
+        -0.092,
+        -0.092,
+        -0.040243299999999996
+      ],
+      "bbox_max_m": [
+        0.092,
+        0.092,
+        0.003
+      ],
+      "bbox_size_m": [
+        0.184,
+        0.184,
+        0.0432433
+      ],
+      "material_density": 1550.0,
+      "material_mass_kg": 0.0896839022647914,
+      "spec_mass_kg": 0.099053,
+      "mass_used_kg": 0.099053,
+      "com_m": [
+        -0.0010332726799904463,
+        5.1138258933016924e-18,
+        -0.02248656459062814
+      ],
+      "inertia_kg_m2": [
+        [
+          0.00020844350501390813,
+          -1.7940767292515664e-20,
+          -2.649605288504514e-05
+        ],
+        [
+          -1.7940767292515664e-20,
+          0.0002346140376305364,
+          -5.702805968616806e-21
+        ],
+        [
+          -2.649605288504514e-05,
+          -5.702805968616806e-21,
+          0.00041643303403502736
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        0.00020512120720866513,
+        0.00023461403763053637,
+        0.0004197553318402703
+      ],
+      "spec_vs_material_mass_pct": -9.458671352920756,
+      "note": "spec mass = frame group minus hardware (CF parts only); the CAD solid includes the standoffs at CF density"
+    }
+  },
+  "prop_checks": {
+    "max_radius_m": 0.06350206584950932,
+    "spec_radius_m": 0.0635,
+    "z_range_m": [
+      -0.0045,
+      0.0045
+    ],
+    "loops_min_z_over_bell_m": -0.0040840630531311034,
+    "bell_top_m": -0.0045,
+    "loops_clear_bell_m": 0.0004159369468688965,
+    "pitch_sense_ccw_corr": 0.9036256636554564,
+    "pitch_sense_cw_corr": -0.8988908821385825,
+    "pitch_sense_ok": true,
+    "note": "corr(azimuth offset, z) > 0 means points further along +phi are higher: leading edge up for CCW rotation -> thrust +z"
+  },
+  "helix": {
+    "prop_inertia_about_spin_axis_kg_m2": 5.583620428260381e-06,
+    "prop_inertia_tensor_kg_m2": [
+      [
+        2.819825774198276e-06,
+        -2.241846896360151e-14,
+        8.465550955348885e-16
+      ],
+      [
+        -2.241846896360151e-14,
+        2.8198257798207738e-06,
+        1.1053045613824748e-15
+      ],
+      [
+        8.465550955348885e-16,
+        1.1053045613824748e-15,
+        5.583620428260381e-06
+      ]
+    ],
+    "bell_inertia_kg_m2": 2.5298325e-06,
+    "rotor_inertia_kg_m2": 8.113452928260381e-06,
+    "analytic_rotor_inertia_kg_m2": 7.99464e-06,
+    "implied_spinup_accel_rad_s2": 22149.25811525086,
+    "spec_webots_acceleration_rad_s2": 22000,
+    "webots_note": "Webots spin-up = min(acceleration, maxTorque / 1 kg*m^2) when the helix has no Physics node; in a scratch test a helix with a Physics node gave no thrust (R2025a), so the inertia is used through 'acceleration'."
+  },
+  "assembly": {
+    "parts": 57,
+    "pairs_tested": 174,
+    "interferences": [],
+    "touching_pairs": [
+      "central_frame / battery",
+      "central_frame / M1 cradle",
+      "central_frame / M1 motor",
+      "central_frame / M2 cradle",
+      "central_frame / M2 motor",
+      "central_frame / M3 cradle",
+      "central_frame / M3 motor",
+      "central_frame / M4 cradle",
+      "central_frame / M4 motor",
+      "M1 prop / M1 motor",
+      "M1 hoop rim / M1 hoop tread",
+      "M2 prop / M2 motor",
+      "M2 hoop rim / M2 hoop tread",
+      "M3 prop / M3 motor",
+      "M3 hoop rim / M3 hoop tread",
+      "M4 prop / M4 motor",
+      "M4 hoop rim / M4 hoop tread"
+    ],
+    "rotor_sweep_hits": [],
+    "clearances_mm": {
+      "M1": {
+        "sweep_to_own_rim_mm": 7.951713990018515,
+        "sweep_to_own_tread_mm": 9.42666517440235,
+        "sweep_to_own_cradle_mm": 24.45,
+        "sweep_to_frame_mm": 7.1774501141598295,
+        "prop_to_motor_bell_mm": 0.0,
+        "support_roller_to_rim_mm": 0.11046293093724616,
+        "keeper_roller_to_tread_mm": 0.11203199578059854,
+        "cradle_to_rim_mm": 1.0,
+        "cradle_to_tread_mm": 1.7999999999999972
+      },
+      "M2": {
+        "sweep_to_own_rim_mm": 7.951713990018515,
+        "sweep_to_own_tread_mm": 9.42666517440235,
+        "sweep_to_own_cradle_mm": 24.449999999999992,
+        "sweep_to_frame_mm": 9.356416087140163,
+        "prop_to_motor_bell_mm": 0.0,
+        "support_roller_to_rim_mm": 0.11046293093724616,
+        "keeper_roller_to_tread_mm": 0.11203199578059687,
+        "cradle_to_rim_mm": 1.0,
+        "cradle_to_tread_mm": 1.7999999999999972
+      },
+      "M3": {
+        "sweep_to_own_rim_mm": 7.951713990018515,
+        "sweep_to_own_tread_mm": 9.42666517440235,
+        "sweep_to_own_cradle_mm": 24.449999999999992,
+        "sweep_to_frame_mm": 9.356416087140161,
+        "prop_to_motor_bell_mm": 0.0,
+        "support_roller_to_rim_mm": 0.11046293093724616,
+        "keeper_roller_to_tread_mm": 0.11203199578059687,
+        "cradle_to_rim_mm": 1.0,
+        "cradle_to_tread_mm": 1.7999999999999972
+      },
+      "M4": {
+        "sweep_to_own_rim_mm": 7.951713990018515,
+        "sweep_to_own_tread_mm": 9.42666517440235,
+        "sweep_to_own_cradle_mm": 24.45,
+        "sweep_to_frame_mm": 7.1774501141598295,
+        "prop_to_motor_bell_mm": 0.0,
+        "support_roller_to_rim_mm": 0.11046293093724616,
+        "keeper_roller_to_tread_mm": 0.11203199578059854,
+        "cradle_to_rim_mm": 1.0,
+        "cradle_to_tread_mm": 1.7999999999999972
+      }
+    },
+    "coplanar_hoop_gaps_mm": {
+      "M4 front-left / M3 rear-left": 11.572420850886937,
+      "M1 front-right / M2 rear-right": 11.572420850886937
+    }
+  },
+  "stance": {
+    "pitch_deg": 8.0,
+    "origin_height_mm": 75.0,
+    "hoop_lowest_point_mm": {
+      "M1": 3.290047686732578e-05,
+      "M2": -3.290047686732578e-05,
+      "M3": -3.290047686732578e-05,
+      "M4": 3.290047686732578e-05
+    },
+    "fuselage_lowest_mm": 38.37880489719798,
+    "cradle_lowest_mm": 26.387945752434696,
+    "rollers_pins_lowest_mm": 26.89185234523383,
+    "motor_lowest_mm": 49.29206869133253
+  },
+  "camera_cone": {
+    "lens_body_mm": [
+      29.5,
+      0.0,
+      -31.5
+    ],
+    "clear_half_angle_deg": 66.4335756199959,
+    "first_obstruction": "M2 hoop tread"
+  }
+}

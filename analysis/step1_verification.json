@@ -6,37 +6,37 @@
   "tests": [
     {
       "name": "mass sum (MC)",
-      "expected": "0.570756 kg",
-      "measured": "0.570756 kg",
-      "error": "1.4e-07 kg",
+      "expected": "0.572422 kg",
+      "measured": "0.572422 kg",
+      "error": "3.8e-07 kg",
       "pass": true
     },
     {
       "name": "CG (MC)",
-      "expected": "[0.103, -0.0, -2.497] mm",
-      "measured": "[0.092, -0.005, -2.504] mm",
-      "error": "0.011 mm",
+      "expected": "[0.103, -0.0, -3.401] mm",
+      "measured": "[0.105, -0.003, -3.41] mm",
+      "error": "0.009 mm",
       "pass": true
     },
     {
       "name": "Ixx (MC)",
-      "expected": "2.11602e-03",
-      "measured": "2.11616e-03",
-      "error": "+0.01%",
+      "expected": "2.14534e-03",
+      "measured": "2.14568e-03",
+      "error": "+0.02%",
       "pass": true
     },
     {
       "name": "Iyy (MC)",
-      "expected": "2.38328e-03",
-      "measured": "2.38231e-03",
-      "error": "-0.04%",
+      "expected": "2.41424e-03",
+      "measured": "2.41445e-03",
+      "error": "+0.01%",
       "pass": true
     },
     {
       "name": "Izz (MC)",
-      "expected": "3.72316e-03",
-      "measured": "3.72281e-03",
-      "error": "-0.01%",
+      "expected": "3.75422e-03",
+      "measured": "3.75492e-03",
+      "error": "+0.02%",
       "pass": true
     },
     {
@@ -49,56 +49,56 @@
     {
       "name": "Webots hover: angular accel",
       "expected": "0 rad/s\u00b2",
-      "measured": "[0.0, 0.0, 0.0]",
-      "error": "max 0.0000",
+      "measured": "[0.0, 0.0001, 0.0]",
+      "error": "max 0.0001",
       "pass": true
     },
     {
       "name": "Webots 100% throttle: vertical accel",
       "expected": "15.6960 m/s\u00b2 (TWR 2.6)",
-      "measured": "15.6958 m/s\u00b2",
+      "measured": "15.6959 m/s\u00b2",
       "error": "-0.00%",
       "pass": true
     },
     {
-      "name": "Webots roll torque \u2192 \u03b1x",
-      "expected": "+4.7259 rad/s\u00b2",
-      "measured": "+4.7259 rad/s\u00b2",
-      "error": "-0.00%, cross-axis 0.002",
+      "name": "Webots roll torque \u2192 \u03b1 = I\u207b\u00b9\u03c4 (3 axes)",
+      "expected": "[4.6936, 0.0, 0.2943] rad/s\u00b2",
+      "measured": "[4.6936, -0.0039, 0.2942] rad/s\u00b2",
+      "error": "0.08% (vector)",
       "pass": true
     },
     {
       "name": "Webots Gyro sign on roll",
       "expected": "same sign as \u03b1",
-      "measured": "+0.4726 rad/s",
+      "measured": "+0.4694 rad/s",
       "error": "",
       "pass": true
     },
     {
-      "name": "Webots pitch torque \u2192 \u03b1y",
-      "expected": "+4.1959 rad/s\u00b2",
-      "measured": "+4.1959 rad/s\u00b2",
-      "error": "+0.00%, cross-axis 0.000",
+      "name": "Webots pitch torque \u2192 \u03b1 = I\u207b\u00b9\u03c4 (3 axes)",
+      "expected": "[0.0, 4.1421, -0.0] rad/s\u00b2",
+      "measured": "[-0.0, 4.1422, 0.0] rad/s\u00b2",
+      "error": "0.00% (vector)",
       "pass": true
     },
     {
       "name": "Webots Gyro sign on pitch",
       "expected": "same sign as \u03b1",
-      "measured": "+0.4196 rad/s",
+      "measured": "+0.4142 rad/s",
       "error": "",
       "pass": true
     },
     {
-      "name": "Webots yaw torque \u2192 \u03b1z",
-      "expected": "+0.5372 rad/s\u00b2",
-      "measured": "+0.5372 rad/s\u00b2",
-      "error": "-0.00%, cross-axis 0.000",
+      "name": "Webots yaw torque \u2192 \u03b1 = I\u207b\u00b9\u03c4 (3 axes)",
+      "expected": "[0.0589, -0.0, 0.5364] rad/s\u00b2",
+      "measured": "[0.0589, 0.0002, 0.5364] rad/s\u00b2",
+      "error": "0.04% (vector)",
       "pass": true
     },
     {
       "name": "Webots Gyro sign on yaw",
       "expected": "same sign as \u03b1",
-      "measured": "+0.0537 rad/s",
+      "measured": "+0.0536 rad/s",
       "error": "",
       "pass": true
     },
