@@ -1,0 +1,2654 @@
+{
+  "meta": {
+    "spec_version": "1.0.0",
+    "step": 1,
+    "generated": "2026-12-15",
+    "generator": "docs/derive_specs.py",
+    "units": "SI (m, kg, s, N, N*m, rad, rad/s, V, A, W)"
+  },
+  "conventions": {
+    "world_frame": "Webots ENU: +x East, +y North, +z Up; gravity -z",
+    "body_frame": "FLU: +x forward, +y left, +z up",
+    "body_origin": "centre of the 4 rotor hubs, in the prop (thrust) plane",
+    "cad_frame": "identical to body frame; meshes in metres, z-up",
+    "attitude": "roll about +x, pitch about +y, yaw about +z; R = Rz(yaw) Ry(pitch) Rx(roll); +pitch = nose down",
+    "spin_sign": "+1 = CCW seen from above (rotation about +z)",
+    "inertia": "about the centre of mass, body axes, kg*m^2; Webots order [Ixx Iyy Izz, Ixy Ixz Iyz]",
+    "throttle": "thrust-normalized u = T / T_max (PX4 convention); speed-normalized u_w = w / maxVelocity = sqrt(u)",
+    "motors": [
+      {
+        "motor": "M1",
+        "position": "front-right",
+        "x_m": 0.08,
+        "y_m": -0.08,
+        "z_m": 0.0,
+        "spin": "CCW",
+        "spin_sign": 1
+      },
+      {
+        "motor": "M2",
+        "position": "rear-right",
+        "x_m": -0.08,
+        "y_m": -0.08,
+        "z_m": 0.0,
+        "spin": "CW",
+        "spin_sign": -1
+      },
+      {
+        "motor": "M3",
+        "position": "rear-left",
+        "x_m": -0.08,
+        "y_m": 0.08,
+        "z_m": 0.0,
+        "spin": "CCW",
+        "spin_sign": 1
+      },
+      {
+        "motor": "M4",
+        "position": "front-left",
+        "x_m": 0.08,
+        "y_m": 0.08,
+        "z_m": 0.0,
+        "spin": "CW",
+        "spin_sign": -1
+      }
+    ]
+  },
+  "mass_budget": {
+    "parts": [
+      {
+        "name": "arm M1",
+        "group": "frame",
+        "mass_kg": 0.0110819,
+        "mass_g": 11.0819,
+        "position_m": [
+          0.050253,
+          -0.050253,
+          -0.0255
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.1021370849898476,
+            0.014,
+            0.005
+          ],
+          "yaw_deg": -45.0
+        },
+        "inertia_own_kg_m2": [
+          4.9305e-06,
+          4.9305e-06,
+          9.81483e-06
+        ]
+      },
+      {
+        "name": "arm M2",
+        "group": "frame",
+        "mass_kg": 0.0110819,
+        "mass_g": 11.0819,
+        "position_m": [
+          -0.050253,
+          -0.050253,
+          -0.0255
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.1021370849898476,
+            0.014,
+            0.005
+          ],
+          "yaw_deg": -135.0
+        },
+        "inertia_own_kg_m2": [
+          4.9305e-06,
+          4.9305e-06,
+          9.81483e-06
+        ]
+      },
+      {
+        "name": "arm M3",
+        "group": "frame",
+        "mass_kg": 0.0110819,
+        "mass_g": 11.0819,
+        "position_m": [
+          -0.050253,
+          0.050253,
+          -0.0255
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.1021370849898476,
+            0.014,
+            0.005
+          ],
+          "yaw_deg": 135.0
+        },
+        "inertia_own_kg_m2": [
+          4.9305e-06,
+          4.9305e-06,
+          9.81483e-06
+        ]
+      },
+      {
+        "name": "arm M4",
+        "group": "frame",
+        "mass_kg": 0.0110819,
+        "mass_g": 11.0819,
+        "position_m": [
+          0.050253,
+          0.050253,
+          -0.0255
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.1021370849898476,
+            0.014,
+            0.005
+          ],
+          "yaw_deg": 45.0
+        },
+        "inertia_own_kg_m2": [
+          4.9305e-06,
+          4.9305e-06,
+          9.81483e-06
+        ]
+      },
+      {
+        "name": "centre plate",
+        "group": "frame",
+        "mass_kg": 0.0338675,
+        "mass_g": 33.8675,
+        "position_m": [
+          0.0,
+          0.0,
+          -0.0255
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.095,
+            0.046,
+            0.005
+          ]
+        },
+        "inertia_own_kg_m2": [
+          6.04253e-06,
+          2.55417e-05,
+          3.14432e-05
+        ]
+      },
+      {
+        "name": "top plate",
+        "group": "frame",
+        "mass_kg": 0.01178,
+        "mass_g": 11.78,
+        "position_m": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.095,
+            0.04,
+            0.002
+          ]
+        },
+        "inertia_own_kg_m2": [
+          1.57459e-06,
+          8.86347e-06,
+          1.04302e-05
+        ]
+      },
+      {
+        "name": "standoffs + hardware",
+        "group": "frame",
+        "mass_kg": 0.012,
+        "mass_g": 12.0,
+        "position_m": [
+          0.0,
+          0.0,
+          -0.0105
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "4-in-1 ESC",
+        "group": "electronics",
+        "mass_kg": 0.014,
+        "mass_g": 14.0,
+        "position_m": [
+          0.0,
+          0.0,
+          -0.0155
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.036,
+            0.036,
+            0.007
+          ]
+        },
+        "inertia_own_kg_m2": [
+          1.56917e-06,
+          1.56917e-06,
+          3.024e-06
+        ]
+      },
+      {
+        "name": "flight controller",
+        "group": "electronics",
+        "mass_kg": 0.0075,
+        "mass_g": 7.5,
+        "position_m": [
+          0.0,
+          0.0,
+          -0.0055
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.036,
+            0.036,
+            0.005
+          ]
+        },
+        "inertia_own_kg_m2": [
+          8.25625e-07,
+          8.25625e-07,
+          1.62e-06
+        ]
+      },
+      {
+        "name": "receiver",
+        "group": "electronics",
+        "mass_kg": 0.0025,
+        "mass_g": 2.5,
+        "position_m": [
+          -0.0295,
+          0.0,
+          -0.0155
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "downward camera",
+        "group": "electronics",
+        "mass_kg": 0.0045,
+        "mass_g": 4.5,
+        "position_m": [
+          0.0295,
+          0.0,
+          -0.021
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.019,
+            0.019,
+            0.019
+          ]
+        },
+        "inertia_own_kg_m2": [
+          2.7075e-07,
+          2.7075e-07,
+          2.7075e-07
+        ]
+      },
+      {
+        "name": "wiring, XT60, cap, strap",
+        "group": "electronics",
+        "mass_kg": 0.014,
+        "mass_g": 14.0,
+        "position_m": [
+          0.0,
+          0.0,
+          -0.0155
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "battery 4S 1500 mAh",
+        "group": "battery",
+        "mass_kg": 0.185,
+        "mass_g": 185.0,
+        "position_m": [
+          0.0,
+          0.0,
+          0.021
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "box",
+          "size": [
+            0.073,
+            0.035,
+            0.034
+          ]
+        },
+        "inertia_own_kg_m2": [
+          3.67071e-05,
+          9.99771e-05,
+          0.000101041
+        ]
+      },
+      {
+        "name": "motor M1",
+        "group": "motors",
+        "mass_kg": 0.0335,
+        "mass_g": 33.5,
+        "position_m": [
+          0.08,
+          -0.08,
+          -0.01325
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0,
+          "r_out": 0.01395,
+          "h": 0.0195,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          2.69133e-06,
+          2.69133e-06,
+          3.25959e-06
+        ]
+      },
+      {
+        "name": "prop M1 blades",
+        "group": "props",
+        "mass_kg": 0.00523503,
+        "mass_g": 5.23503,
+        "position_m": [
+          0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "radial",
+          "r1": 0.009,
+          "r2": 0.0635
+        },
+        "inertia_own_kg_m2": [
+          4.08747e-06,
+          4.08747e-06,
+          8.17494e-06
+        ]
+      },
+      {
+        "name": "prop M1 hub",
+        "group": "props",
+        "mass_kg": 0.00189041,
+        "mass_g": 1.89041,
+        "position_m": [
+          0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.0025,
+          "r_out": 0.009,
+          "h": 0.007,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          4.89538e-08,
+          4.89538e-08,
+          8.24693e-08
+        ]
+      },
+      {
+        "name": "hoop M1 CF rim",
+        "group": "hoops",
+        "mass_kg": 0.00844366,
+        "mass_g": 8.44366,
+        "position_m": [
+          0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07150000000000001,
+          "r_out": 0.07300000000000001,
+          "h": 0.008,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          2.20856e-05,
+          4.40812e-05,
+          2.20856e-05
+        ]
+      },
+      {
+        "name": "hoop M1 TPU tread",
+        "group": "hoops",
+        "mass_kg": 0.00675116,
+        "mass_g": 6.75116,
+        "position_m": [
+          0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07300000000000001,
+          "r_out": 0.07500000000000001,
+          "h": 0.006,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          1.85083e-05,
+          3.69761e-05,
+          1.85083e-05
+        ]
+      },
+      {
+        "name": "hoop M1 fork",
+        "group": "hoops",
+        "mass_kg": 0.003,
+        "mass_g": 3.0,
+        "position_m": [
+          0.08,
+          -0.08,
+          -0.042056
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M1 rollers 1",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          0.04071,
+          -0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M1 rollers 2",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          0.11929,
+          -0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "motor M2",
+        "group": "motors",
+        "mass_kg": 0.0335,
+        "mass_g": 33.5,
+        "position_m": [
+          -0.08,
+          -0.08,
+          -0.01325
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0,
+          "r_out": 0.01395,
+          "h": 0.0195,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          2.69133e-06,
+          2.69133e-06,
+          3.25959e-06
+        ]
+      },
+      {
+        "name": "prop M2 blades",
+        "group": "props",
+        "mass_kg": 0.00523503,
+        "mass_g": 5.23503,
+        "position_m": [
+          -0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "radial",
+          "r1": 0.009,
+          "r2": 0.0635
+        },
+        "inertia_own_kg_m2": [
+          4.08747e-06,
+          4.08747e-06,
+          8.17494e-06
+        ]
+      },
+      {
+        "name": "prop M2 hub",
+        "group": "props",
+        "mass_kg": 0.00189041,
+        "mass_g": 1.89041,
+        "position_m": [
+          -0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.0025,
+          "r_out": 0.009,
+          "h": 0.007,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          4.89538e-08,
+          4.89538e-08,
+          8.24693e-08
+        ]
+      },
+      {
+        "name": "hoop M2 CF rim",
+        "group": "hoops",
+        "mass_kg": 0.00844366,
+        "mass_g": 8.44366,
+        "position_m": [
+          -0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07150000000000001,
+          "r_out": 0.07300000000000001,
+          "h": 0.008,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          2.20856e-05,
+          4.40812e-05,
+          2.20856e-05
+        ]
+      },
+      {
+        "name": "hoop M2 TPU tread",
+        "group": "hoops",
+        "mass_kg": 0.00675116,
+        "mass_g": 6.75116,
+        "position_m": [
+          -0.08,
+          -0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07300000000000001,
+          "r_out": 0.07500000000000001,
+          "h": 0.006,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          1.85083e-05,
+          3.69761e-05,
+          1.85083e-05
+        ]
+      },
+      {
+        "name": "hoop M2 fork",
+        "group": "hoops",
+        "mass_kg": 0.003,
+        "mass_g": 3.0,
+        "position_m": [
+          -0.08,
+          -0.08,
+          -0.042056
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M2 rollers 1",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          -0.11929,
+          -0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M2 rollers 2",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          -0.04071,
+          -0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "motor M3",
+        "group": "motors",
+        "mass_kg": 0.0335,
+        "mass_g": 33.5,
+        "position_m": [
+          -0.08,
+          0.08,
+          -0.01325
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0,
+          "r_out": 0.01395,
+          "h": 0.0195,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          2.69133e-06,
+          2.69133e-06,
+          3.25959e-06
+        ]
+      },
+      {
+        "name": "prop M3 blades",
+        "group": "props",
+        "mass_kg": 0.00523503,
+        "mass_g": 5.23503,
+        "position_m": [
+          -0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "radial",
+          "r1": 0.009,
+          "r2": 0.0635
+        },
+        "inertia_own_kg_m2": [
+          4.08747e-06,
+          4.08747e-06,
+          8.17494e-06
+        ]
+      },
+      {
+        "name": "prop M3 hub",
+        "group": "props",
+        "mass_kg": 0.00189041,
+        "mass_g": 1.89041,
+        "position_m": [
+          -0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.0025,
+          "r_out": 0.009,
+          "h": 0.007,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          4.89538e-08,
+          4.89538e-08,
+          8.24693e-08
+        ]
+      },
+      {
+        "name": "hoop M3 CF rim",
+        "group": "hoops",
+        "mass_kg": 0.00844366,
+        "mass_g": 8.44366,
+        "position_m": [
+          -0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07150000000000001,
+          "r_out": 0.07300000000000001,
+          "h": 0.008,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          2.20856e-05,
+          4.40812e-05,
+          2.20856e-05
+        ]
+      },
+      {
+        "name": "hoop M3 TPU tread",
+        "group": "hoops",
+        "mass_kg": 0.00675116,
+        "mass_g": 6.75116,
+        "position_m": [
+          -0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07300000000000001,
+          "r_out": 0.07500000000000001,
+          "h": 0.006,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          1.85083e-05,
+          3.69761e-05,
+          1.85083e-05
+        ]
+      },
+      {
+        "name": "hoop M3 fork",
+        "group": "hoops",
+        "mass_kg": 0.003,
+        "mass_g": 3.0,
+        "position_m": [
+          -0.08,
+          0.08,
+          -0.042056
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M3 rollers 1",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          -0.11929,
+          0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M3 rollers 2",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          -0.04071,
+          0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "motor M4",
+        "group": "motors",
+        "mass_kg": 0.0335,
+        "mass_g": 33.5,
+        "position_m": [
+          0.08,
+          0.08,
+          -0.01325
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0,
+          "r_out": 0.01395,
+          "h": 0.0195,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          2.69133e-06,
+          2.69133e-06,
+          3.25959e-06
+        ]
+      },
+      {
+        "name": "prop M4 blades",
+        "group": "props",
+        "mass_kg": 0.00523503,
+        "mass_g": 5.23503,
+        "position_m": [
+          0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "radial",
+          "r1": 0.009,
+          "r2": 0.0635
+        },
+        "inertia_own_kg_m2": [
+          4.08747e-06,
+          4.08747e-06,
+          8.17494e-06
+        ]
+      },
+      {
+        "name": "prop M4 hub",
+        "group": "props",
+        "mass_kg": 0.00189041,
+        "mass_g": 1.89041,
+        "position_m": [
+          0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.0025,
+          "r_out": 0.009,
+          "h": 0.007,
+          "axis": "z"
+        },
+        "inertia_own_kg_m2": [
+          4.89538e-08,
+          4.89538e-08,
+          8.24693e-08
+        ]
+      },
+      {
+        "name": "hoop M4 CF rim",
+        "group": "hoops",
+        "mass_kg": 0.00844366,
+        "mass_g": 8.44366,
+        "position_m": [
+          0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07150000000000001,
+          "r_out": 0.07300000000000001,
+          "h": 0.008,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          2.20856e-05,
+          4.40812e-05,
+          2.20856e-05
+        ]
+      },
+      {
+        "name": "hoop M4 TPU tread",
+        "group": "hoops",
+        "mass_kg": 0.00675116,
+        "mass_g": 6.75116,
+        "position_m": [
+          0.08,
+          0.08,
+          0.0
+        ],
+        "rotates_with_hoop": true,
+        "shape": {
+          "type": "cylinder",
+          "r_in": 0.07300000000000001,
+          "r_out": 0.07500000000000001,
+          "h": 0.006,
+          "axis": "y"
+        },
+        "inertia_own_kg_m2": [
+          1.85083e-05,
+          3.69761e-05,
+          1.85083e-05
+        ]
+      },
+      {
+        "name": "hoop M4 fork",
+        "group": "hoops",
+        "mass_kg": 0.003,
+        "mass_g": 3.0,
+        "position_m": [
+          0.08,
+          0.08,
+          -0.042056
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M4 rollers 1",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          0.04071,
+          0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "hoop M4 rollers 2",
+        "group": "hoops",
+        "mass_kg": 0.00075,
+        "mass_g": 0.75,
+        "position_m": [
+          0.11929,
+          0.08,
+          -0.0561119
+        ],
+        "rotates_with_hoop": false,
+        "shape": {
+          "type": "point"
+        },
+        "inertia_own_kg_m2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "groups_kg": {
+      "frame": 0.101975,
+      "electronics": 0.0425,
+      "battery": 0.185,
+      "motors": 0.134,
+      "props": 0.0285018,
+      "hoops": 0.0787793
+    },
+    "groups_g": {
+      "frame": 101.975,
+      "electronics": 42.5,
+      "battery": 185.0,
+      "motors": 134.0,
+      "props": 28.5018,
+      "hoops": 78.7793
+    },
+    "prop_each": {
+      "blades_kg": 0.00523503,
+      "hub_kg": 0.00189041,
+      "total_kg": 0.00712544
+    },
+    "hoop_each": {
+      "rim_kg": 0.00844366,
+      "tread_kg": 0.00675116,
+      "mount_kg": 0.0045,
+      "total_kg": 0.0196948
+    },
+    "frame_kg": 0.101975,
+    "auw_kg": 0.570756,
+    "auw_g": 570.756,
+    "weight_n": 5.59912,
+    "hoop_fraction_of_auw": 0.138026
+  },
+  "geometry": {
+    "prop": {
+      "radius_m": 0.0635,
+      "diameter_m": 0.127,
+      "blades": 3,
+      "plane_z_m": 0.0
+    },
+    "hoop": {
+      "axis": "body +y (hoop plane = body x-z plane through each motor hub)",
+      "centre": "motor hub, in the prop plane",
+      "rim_inner_radius_m": 0.0715,
+      "rim_outer_radius_m": 0.073,
+      "outer_radius_m": 0.075,
+      "rim_width_m": 0.008,
+      "tread_width_m": 0.006,
+      "tread_thickness_m": 0.002,
+      "prop_tip_clearance_m": 0.008,
+      "support": "hubless rim captured by 2 ball-bearing roller pairs below the prop plane (see conflicts)",
+      "roller_centres_rel_hub_m": [
+        [
+          -0.03929,
+          0.0,
+          -0.0561119
+        ],
+        [
+          0.03929,
+          0.0,
+          -0.0561119
+        ]
+      ]
+    },
+    "wheelbase": {
+      "x_m": 0.08,
+      "y_m": 0.08,
+      "motor_radius_from_centre_m": 0.113137,
+      "motor_to_motor_diagonal_m": 0.226274,
+      "from_cg": {
+        "M1": {
+          "dx_m": 0.0798966,
+          "dy_m": -0.08,
+          "dz_m": 0.00249665,
+          "horizontal_m": 0.113064
+        },
+        "M2": {
+          "dx_m": -0.0801034,
+          "dy_m": -0.08,
+          "dz_m": 0.00249665,
+          "horizontal_m": 0.11321
+        },
+        "M3": {
+          "dx_m": -0.0801034,
+          "dy_m": 0.08,
+          "dz_m": 0.00249665,
+          "horizontal_m": 0.11321
+        },
+        "M4": {
+          "dx_m": 0.0798966,
+          "dy_m": 0.08,
+          "dz_m": 0.00249665,
+          "horizontal_m": 0.113064
+        }
+      },
+      "limits_m": {
+        "coplanar_hoops": 0.08,
+        "props": 0.0685,
+        "prop_vs_hoop": 0.07175
+      }
+    },
+    "z_levels_m": {
+      "prop_plane": 0.0,
+      "bell_top": -0.0035,
+      "arm_top": -0.023,
+      "arm_bottom": -0.028,
+      "esc_centre": -0.0155,
+      "fc_centre": -0.0055,
+      "top_plate_centre": 0.003,
+      "battery_centre": 0.021,
+      "camera_lens": -0.0305,
+      "hoop_rollers": -0.0561119
+    },
+    "arms": {
+      "length_m": 0.102137,
+      "width_m": 0.014,
+      "thickness_m": 0.005,
+      "mid_radius_m": 0.0710685,
+      "mass_each_kg": 0.0110819
+    },
+    "camera": {
+      "position_m": [
+        0.0295,
+        0,
+        -0.021
+      ],
+      "lens_z_m": -0.0305,
+      "clear_cone_half_angle_deg": 62.8653,
+      "first_obstruction": "hoop M1"
+    },
+    "rest_pose": {
+      "origin_height_m": 0.075,
+      "pitch_deg": 0.0,
+      "fuselage_ground_clearance_m": 0.0445,
+      "hoop_roller_ground_clearance_m": 0.0158881,
+      "cg_height_m": 0.0725034
+    },
+    "frontal_cda_m2": 0.0092607
+  },
+  "mass_properties": {
+    "cg_body_m": [
+      0.000103372,
+      -3.08683e-19,
+      -0.00249665
+    ],
+    "inertia_rigid_kg_m2": [
+      [
+        0.00211602,
+        8.89385e-20,
+        1.49732e-06
+      ],
+      [
+        8.89385e-20,
+        0.00238328,
+        -5.92923e-21
+      ],
+      [
+        1.49732e-06,
+        -5.92923e-21,
+        0.00372316
+      ]
+    ],
+    "inertia_flight_effective_kg_m2": [
+      [
+        0.00211602,
+        8.89385e-20,
+        1.49732e-06
+      ],
+      [
+        8.89385e-20,
+        0.00205905,
+        -5.92923e-21
+      ],
+      [
+        1.49732e-06,
+        -5.92923e-21,
+        0.00372316
+      ]
+    ],
+    "note_effective": "Iyy minus each hoop's own spin inertia: hoops spin freely about body y, so in pitch they add only their mass.",
+    "webots_body": {
+      "mass_kg": 0.509977,
+      "centerOfMass_m": [
+        0.000115692,
+        -1.40846e-18,
+        -0.0027942
+      ],
+      "inertiaMatrix": [
+        0.00156424,
+        0.00166964,
+        0.00278281,
+        6.01393e-20,
+        1.47977e-06,
+        -6.77626e-21
+      ],
+      "contains": "everything except the 4 rotating hoop parts (rim + tread)"
+    },
+    "webots_hoop_rotating_part": {
+      "mass_kg": 0.0151948,
+      "centerOfMass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertiaMatrix": [
+        4.05939e-05,
+        8.10573e-05,
+        4.05939e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": "HingeJoint, axis 0 1 0, anchor at the motor hub (prop plane)"
+    }
+  },
+  "propulsion": {
+    "open_baseline": {
+      "ct": 0.142311,
+      "cp": 0.0713917,
+      "figure_of_merit": 0.6
+    },
+    "toroidal": {
+      "ct": 0.125234,
+      "cp": 0.0713917,
+      "figure_of_merit": 0.495308
+    },
+    "kT_N_per_rad_s2": 1.01091e-06,
+    "kQ_Nm_per_rad_s2": 1.16483e-08,
+    "kQ_over_kT_m": 0.0115226,
+    "twr_at_100pct": 2.6,
+    "thrust_max_per_motor_n": 3.63943,
+    "thrust_hover_per_motor_n": 1.39978,
+    "maxVelocity_rad_s": 1897.4,
+    "maxVelocity_rpm": 18118.9,
+    "hover_omega_rad_s": 1176.72,
+    "hover_rpm": 11236.9,
+    "hover_throttle_thrust_normalized": 0.384615,
+    "hover_throttle_speed_normalized": 0.620174,
+    "throttle_alternatives": {
+      "A_locked_twr_2.6": {
+        "twr": 2.6,
+        "maxVelocity_rad_s": 1897.4,
+        "hover_throttle_thrust_normalized": 0.384615,
+        "hover_throttle_speed_normalized": 0.620174
+      },
+      "B_hover_47.5pct_thrust_normalized": {
+        "twr": 2.10526,
+        "maxVelocity_rad_s": 1707.37,
+        "hover_throttle_thrust_normalized": 0.475,
+        "hover_throttle_speed_normalized": 0.689202
+      },
+      "C_hover_47.5pct_speed_normalized": {
+        "twr": 4.43213,
+        "maxVelocity_rad_s": 2477.31,
+        "hover_throttle_thrust_normalized": 0.225625,
+        "hover_throttle_speed_normalized": 0.475
+      }
+    },
+    "natural_full_throttle": {
+      "omega_rad_s": 2527.3,
+      "twr": 4.61283,
+      "motor_current_a": 16.6929,
+      "output_limit_equivalent": 0.750763
+    },
+    "motor_model": {
+      "kv_rad_s_per_v": 204.204,
+      "kt_nm_per_a": 0.00489708,
+      "rm_ohm": 0.055,
+      "i0_a": 1.5,
+      "rotor_inertia_kg_m2": 1.07872e-05,
+      "spinup_accel_at_hover_rad_s2": 16663.6
+    }
+  },
+  "electrical": {
+    "battery_nominal_v": 14.8,
+    "battery_capacity_ah": 1.5,
+    "energy_usable_wh": 17.76,
+    "hover": {
+      "motor_current_a": 4.79361,
+      "motor_voltage_v": 6.02614,
+      "battery_power_w": 124.629,
+      "battery_current_a": 8.4209,
+      "endurance_min_estimate": 8.55016
+    },
+    "max_throttle": {
+      "motor_current_a": 10.0634,
+      "battery_power_w": 420.163,
+      "battery_current_a": 28.3894,
+      "battery_c_rate": 18.9263
+    }
+  },
+  "webots": {
+    "worldinfo": {
+      "coordinateSystem": "ENU",
+      "gravity": 9.81,
+      "basicTimeStep_ms_suggested": 2
+    },
+    "propellers": [
+      {
+        "motor": "M1",
+        "position_label": "front-right",
+        "spin": "CCW",
+        "spin_sign": 1,
+        "translation_m": [
+          0.08,
+          -0.08,
+          0.0
+        ],
+        "shaftAxis": [
+          0,
+          0,
+          1
+        ],
+        "centerOfThrust": [
+          0,
+          0,
+          0
+        ],
+        "thrustConstants": [
+          1.01091e-06,
+          0.0
+        ],
+        "torqueConstants": [
+          1.16483e-08,
+          0.0
+        ],
+        "device": {
+          "type": "RotationalMotor",
+          "name": "m1",
+          "maxVelocity": 1897.4045347709448,
+          "maxTorque": 100000.0,
+          "acceleration": 16500
+        },
+        "hover_velocity_command_rad_s": 1176.72
+      },
+      {
+        "motor": "M2",
+        "position_label": "rear-right",
+        "spin": "CW",
+        "spin_sign": -1,
+        "translation_m": [
+          -0.08,
+          -0.08,
+          0.0
+        ],
+        "shaftAxis": [
+          0,
+          0,
+          1
+        ],
+        "centerOfThrust": [
+          0,
+          0,
+          0
+        ],
+        "thrustConstants": [
+          -1.01091e-06,
+          0.0
+        ],
+        "torqueConstants": [
+          1.16483e-08,
+          0.0
+        ],
+        "device": {
+          "type": "RotationalMotor",
+          "name": "m2",
+          "maxVelocity": 1897.4045347709448,
+          "maxTorque": 100000.0,
+          "acceleration": 16500
+        },
+        "hover_velocity_command_rad_s": -1176.72
+      },
+      {
+        "motor": "M3",
+        "position_label": "rear-left",
+        "spin": "CCW",
+        "spin_sign": 1,
+        "translation_m": [
+          -0.08,
+          0.08,
+          0.0
+        ],
+        "shaftAxis": [
+          0,
+          0,
+          1
+        ],
+        "centerOfThrust": [
+          0,
+          0,
+          0
+        ],
+        "thrustConstants": [
+          1.01091e-06,
+          0.0
+        ],
+        "torqueConstants": [
+          1.16483e-08,
+          0.0
+        ],
+        "device": {
+          "type": "RotationalMotor",
+          "name": "m3",
+          "maxVelocity": 1897.4045347709448,
+          "maxTorque": 100000.0,
+          "acceleration": 16500
+        },
+        "hover_velocity_command_rad_s": 1176.72
+      },
+      {
+        "motor": "M4",
+        "position_label": "front-left",
+        "spin": "CW",
+        "spin_sign": -1,
+        "translation_m": [
+          0.08,
+          0.08,
+          0.0
+        ],
+        "shaftAxis": [
+          0,
+          0,
+          1
+        ],
+        "centerOfThrust": [
+          0,
+          0,
+          0
+        ],
+        "thrustConstants": [
+          -1.01091e-06,
+          0.0
+        ],
+        "torqueConstants": [
+          1.16483e-08,
+          0.0
+        ],
+        "device": {
+          "type": "RotationalMotor",
+          "name": "m4",
+          "maxVelocity": 1897.4045347709448,
+          "maxTorque": 100000.0,
+          "acceleration": 16500
+        },
+        "hover_velocity_command_rad_s": -1176.72
+      }
+    ],
+    "note": "CW props (M2, M4) spin at negative velocity and need thrustConstants[0] < 0; torqueConstants[0] > 0 for all (verified sign convention, PROJECT_STATE 5.1). Spin-up rate = min(acceleration, maxTorque / 1 kg*m^2) when the helix has no Physics node (measured), so maxTorque is set large and acceleration carries the rotor dynamics.",
+    "physical_peak_motor_torque_nm": 0.19588300688233273
+  },
+  "mixer": {
+    "order": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "allocation_rows": [
+      "F_total (N)",
+      "tau_x roll (N*m)",
+      "tau_y pitch (N*m)",
+      "tau_z yaw (N*m)"
+    ],
+    "allocation": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        -0.08,
+        -0.08,
+        0.08,
+        0.08
+      ],
+      [
+        -0.0798966,
+        0.0801034,
+        0.0801034,
+        -0.0798966
+      ],
+      [
+        -0.0115226,
+        0.0115226,
+        -0.0115226,
+        0.0115226
+      ]
+    ],
+    "allocation_inverse": [
+      [
+        0.250323,
+        -3.125,
+        -3.125,
+        -21.6965
+      ],
+      [
+        0.249677,
+        -3.125,
+        3.125,
+        21.6965
+      ],
+      [
+        0.249677,
+        3.125,
+        3.125,
+        -21.6965
+      ],
+      [
+        0.250323,
+        3.125,
+        -3.125,
+        21.6965
+      ]
+    ],
+    "meaning": "[F, tau_x, tau_y, tau_z] = A @ [T1..T4]; T = A_inv @ wrench; omega_i = spin_i * sqrt(T_i / kT)"
+  },
+  "ground": {
+    "crr": 0.02,
+    "lift_fraction_range": [
+      0.25,
+      0.3
+    ],
+    "locked_operating_point": {
+      "lift_fraction": 0.275,
+      "speed_m_s": 0.0,
+      "accel_m_s2": 0.0,
+      "tilt_deg": 3.01826,
+      "thrust_total_n": 1.5419,
+      "thrust_per_motor_n": 0.385474,
+      "omega_rad_s": 617.506,
+      "throttle_thrust_normalized": 0.105916,
+      "throttle_speed_normalized": 0.325448,
+      "normal_force_n": 4.05936,
+      "rolling_resistance_n": 0.0811872
+    },
+    "locked_numeric_root_tilt_deg": 3.01826,
+    "normal_loads_locked_n": {
+      "front_pair": 2.07135,
+      "rear_pair": 1.98801
+    },
+    "bounce": {
+      "effective_gravity_m_s2": 7.11225,
+      "example": {
+        "bump_height_m": 0.005,
+        "speed_m_s": 2.0,
+        "vertical_velocity_m_s": 0.718022,
+        "hop_height_m": 0.0362442,
+        "hop_height_unassisted_m": 0.026277
+      }
+    },
+    "tilt_table": [
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.43363,
+        "thrust_total_n": 1.4023,
+        "thrust_per_motor_n": 0.350574,
+        "omega_rad_s": 588.889,
+        "throttle_thrust_normalized": 0.0963268,
+        "throttle_speed_normalized": 0.310366,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 1.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.66491,
+        "thrust_total_n": 1.40265,
+        "thrust_per_motor_n": 0.350662,
+        "omega_rad_s": 588.963,
+        "throttle_thrust_normalized": 0.0963509,
+        "throttle_speed_normalized": 0.310404,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 2.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 4.35802,
+        "thrust_total_n": 1.40384,
+        "thrust_per_motor_n": 0.35096,
+        "omega_rad_s": 589.213,
+        "throttle_thrust_normalized": 0.0964327,
+        "throttle_speed_normalized": 0.310536,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 3.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 5.51026,
+        "thrust_total_n": 1.40628,
+        "thrust_per_motor_n": 0.351569,
+        "omega_rad_s": 589.724,
+        "throttle_thrust_normalized": 0.0966002,
+        "throttle_speed_normalized": 0.310806,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 4.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 7.11571,
+        "thrust_total_n": 1.41064,
+        "thrust_per_motor_n": 0.352661,
+        "omega_rad_s": 590.639,
+        "throttle_thrust_normalized": 0.0969002,
+        "throttle_speed_normalized": 0.311288,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 5.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 9.16316,
+        "thrust_total_n": 1.41787,
+        "thrust_per_motor_n": 0.354468,
+        "omega_rad_s": 592.151,
+        "throttle_thrust_normalized": 0.0973967,
+        "throttle_speed_normalized": 0.312085,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.25,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.5,
+        "tilt_deg": 14.7819,
+        "thrust_total_n": 1.44769,
+        "thrust_per_motor_n": 0.361923,
+        "omega_rad_s": 598.345,
+        "throttle_thrust_normalized": 0.0994451,
+        "throttle_speed_normalized": 0.315349,
+        "normal_force_n": 4.19934,
+        "rolling_resistance_n": 0.0839868
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.01826,
+        "thrust_total_n": 1.5419,
+        "thrust_per_motor_n": 0.385474,
+        "omega_rad_s": 617.506,
+        "throttle_thrust_normalized": 0.105916,
+        "throttle_speed_normalized": 0.325448,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 1.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.2287,
+        "thrust_total_n": 1.54221,
+        "thrust_per_motor_n": 0.385551,
+        "omega_rad_s": 617.568,
+        "throttle_thrust_normalized": 0.105937,
+        "throttle_speed_normalized": 0.32548,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 2.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.85947,
+        "thrust_total_n": 1.54326,
+        "thrust_per_motor_n": 0.385814,
+        "omega_rad_s": 617.778,
+        "throttle_thrust_normalized": 0.10601,
+        "throttle_speed_normalized": 0.325591,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 3.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 4.90861,
+        "thrust_total_n": 1.54543,
+        "thrust_per_motor_n": 0.386356,
+        "omega_rad_s": 618.212,
+        "throttle_thrust_normalized": 0.106159,
+        "throttle_speed_normalized": 0.32582,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 4.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 6.37172,
+        "thrust_total_n": 1.54933,
+        "thrust_per_motor_n": 0.387332,
+        "omega_rad_s": 618.992,
+        "throttle_thrust_normalized": 0.106427,
+        "throttle_speed_normalized": 0.326231,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 5.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 8.24043,
+        "thrust_total_n": 1.55582,
+        "thrust_per_motor_n": 0.388955,
+        "omega_rad_s": 620.288,
+        "throttle_thrust_normalized": 0.106873,
+        "throttle_speed_normalized": 0.326914,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.275,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.5,
+        "tilt_deg": 13.391,
+        "thrust_total_n": 1.58279,
+        "thrust_per_motor_n": 0.395697,
+        "omega_rad_s": 625.641,
+        "throttle_thrust_normalized": 0.108725,
+        "throttle_speed_normalized": 0.329735,
+        "normal_force_n": 4.05936,
+        "rolling_resistance_n": 0.0811872
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 2.67186,
+        "thrust_total_n": 1.68156,
+        "thrust_per_motor_n": 0.420391,
+        "omega_rad_s": 644.867,
+        "throttle_thrust_normalized": 0.11551,
+        "throttle_speed_normalized": 0.339868,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 1.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 2.86489,
+        "thrust_total_n": 1.68184,
+        "thrust_per_motor_n": 0.420459,
+        "omega_rad_s": 644.919,
+        "throttle_thrust_normalized": 0.115529,
+        "throttle_speed_normalized": 0.339896,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 2.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 3.44356,
+        "thrust_total_n": 1.68277,
+        "thrust_per_motor_n": 0.420693,
+        "omega_rad_s": 645.099,
+        "throttle_thrust_normalized": 0.115593,
+        "throttle_speed_normalized": 0.33999,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 3.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 4.4064,
+        "thrust_total_n": 1.68471,
+        "thrust_per_motor_n": 0.421179,
+        "omega_rad_s": 645.471,
+        "throttle_thrust_normalized": 0.115727,
+        "throttle_speed_normalized": 0.340186,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 4.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 5.75007,
+        "thrust_total_n": 1.68823,
+        "thrust_per_motor_n": 0.422057,
+        "omega_rad_s": 646.144,
+        "throttle_thrust_normalized": 0.115968,
+        "throttle_speed_normalized": 0.340541,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 5.0,
+        "accel_m_s2": 0.0,
+        "tilt_deg": 7.46817,
+        "thrust_total_n": 1.69411,
+        "thrust_per_motor_n": 0.423526,
+        "omega_rad_s": 647.267,
+        "throttle_thrust_normalized": 0.116372,
+        "throttle_speed_normalized": 0.341133,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      },
+      {
+        "lift_fraction": 0.3,
+        "speed_m_s": 0.0,
+        "accel_m_s2": 0.5,
+        "tilt_deg": 12.2194,
+        "thrust_total_n": 1.71867,
+        "thrust_per_motor_n": 0.429668,
+        "omega_rad_s": 651.944,
+        "throttle_thrust_normalized": 0.118059,
+        "throttle_speed_normalized": 0.343598,
+        "normal_force_n": 3.91938,
+        "rolling_resistance_n": 0.0783876
+      }
+    ],
+    "design_ground_pitch_options": [
+      {
+        "ground_pitch_deg": 3.0,
+        "hoop_centre_offset_m": 0.00419262,
+        "rim_inner_radius_needed_m": 0.0716228,
+        "accel_from_rest_m_s2_at_lift_0.25": -0.0186199,
+        "top_speed_m_s_at_lift_0.25": 0.0,
+        "accel_from_rest_m_s2_at_lift_0.30": 0.0168961,
+        "top_speed_m_s_at_lift_0.30": 1.3039
+      },
+      {
+        "ground_pitch_deg": 6.0,
+        "hoop_centre_offset_m": 0.00840834,
+        "rim_inner_radius_needed_m": 0.0719927,
+        "accel_from_rest_m_s2_at_lift_0.25": 0.110618,
+        "top_speed_m_s_at_lift_0.25": 3.33629,
+        "accel_from_rest_m_s2_at_lift_0.30": 0.171982,
+        "top_speed_m_s_at_lift_0.30": 4.15998
+      },
+      {
+        "ground_pitch_deg": 8.0,
+        "hoop_centre_offset_m": 0.0112433,
+        "rim_inner_radius_needed_m": 0.0723786,
+        "accel_from_rest_m_s2_at_lift_0.25": 0.197526,
+        "top_speed_m_s_at_lift_0.25": 4.45823,
+        "accel_from_rest_m_s2_at_lift_0.30": 0.276272,
+        "top_speed_m_s_at_lift_0.30": 5.27252
+      },
+      {
+        "ground_pitch_deg": 10.0,
+        "hoop_centre_offset_m": 0.0141062,
+        "rim_inner_radius_needed_m": 0.0728782,
+        "accel_from_rest_m_s2_at_lift_0.25": 0.285292,
+        "top_speed_m_s_at_lift_0.25": 5.35791,
+        "accel_from_rest_m_s2_at_lift_0.30": 0.38159,
+        "top_speed_m_s_at_lift_0.30": 6.19654
+      },
+      {
+        "ground_pitch_deg": 12.0,
+        "hoop_centre_offset_m": 0.0170045,
+        "rim_inner_radius_needed_m": 0.0734942,
+        "accel_from_rest_m_s2_at_lift_0.25": 0.374145,
+        "top_speed_m_s_at_lift_0.25": 6.13579,
+        "accel_from_rest_m_s2_at_lift_0.30": 0.488214,
+        "top_speed_m_s_at_lift_0.30": 7.00899
+      }
+    ],
+    "yaw_on_ground": {
+      "lift_fraction_needed_to_skid_turn": 0.847429,
+      "mu_lateral": 0.8,
+      "max_yaw_torque_at_locked_lift_nm": 0.017742,
+      "lateral_scrub_moment_at_locked_lift_nm": 0.259799
+    }
+  },
+  "conflicts_and_decisions": [
+    {
+      "id": "C1",
+      "topic": "throttle targets",
+      "finding": "TWR 2.6 at 100% and hover at 45-50% cannot both hold. Thrust-normalized hover = 1/TWR = 38.5%; speed-normalized hover = 1/sqrt(TWR) = 62.0%.",
+      "locked": "TWR 2.6 (option A); hover 38.5% thrust-normalized",
+      "alternatives": "B: hover 47.5% thrust-normalized -> TWR 2.11; C: hover 47.5% speed-normalized -> TWR 4.43"
+    },
+    {
+      "id": "C2",
+      "topic": "hoop hub",
+      "finding": "A hoop centred on the motor hub and rotating about body y cannot have a central hub with spokes: the hub point is inside the motor/prop, and any rotating spoke sweeps through the prop disc.",
+      "locked": "hubless rim captured by 2 ball-bearing roller pairs on a fixed fork below the prop plane (mass allowance 4.5 g/hoop); simulation treats it as a HingeJoint about body y at the hub",
+      "alternatives": "user to confirm, or choose another support concept"
+    },
+    {
+      "id": "C3",
+      "topic": "how the thrust vector tilts on the ground",
+      "finding": "With 4 rigid corner hoops on flat ground the airframe cannot pitch, so thrust stays vertical and gives no forward force. A forward tilt must be built in.",
+      "locked": "not locked; the steady-state tilt angle is derived regardless of mechanism",
+      "alternatives": "a) staggered hoop centres (front lower, rear higher) so the frame rests nose-down and flight stays level; b) motors canted forward (hover becomes nose-up); c) front-hoop wheelie (needs >= 50% lift, outside the 25-30% target)"
+    },
+    {
+      "id": "C4",
+      "topic": "steering on the ground",
+      "finding": "Prop reaction torque at 27.5% lift is 17.7 mN*m, far below the ~260 mN*m needed to scrub the hoops sideways. Turning in place needs ~85% lift.",
+      "locked": "not locked",
+      "alternatives": "hop-turns near lift-off, low-friction tread, or a steering mechanism"
+    }
+  ],
+  "checks": [
+    {
+      "check": "stack fits under top plate",
+      "pass": true,
+      "detail": "FC top -0.0030 m < top plate bottom 0.0020 m"
+    },
+    {
+      "check": "hoop assemblies < 15% of AUW",
+      "pass": true,
+      "detail": "13.80% of AUW"
+    },
+    {
+      "check": "hoop clears prop tips >= 8 mm",
+      "pass": true,
+      "detail": "8.00 mm radial (rim inner radius - prop radius)"
+    },
+    {
+      "check": "front/rear hoops do not touch",
+      "pass": true,
+      "detail": "gap 10.0 mm"
+    },
+    {
+      "check": "adjacent props do not touch",
+      "pass": true,
+      "detail": "gap 33.0 mm"
+    },
+    {
+      "check": "prop disc clears the neighbouring coplanar hoop",
+      "pass": true,
+      "detail": "gap 21.5 mm"
+    },
+    {
+      "check": "prop discs clear the battery footprint",
+      "pass": true,
+      "detail": "prop inner reach 49.6 mm from centre vs battery half-diagonal 40.5 mm"
+    },
+    {
+      "check": "fuselage ground clearance >= 25 mm",
+      "pass": true,
+      "detail": "44.5 mm (lowest fuselage point = camera lens)"
+    },
+    {
+      "check": "downward camera unobstructed (half-FOV)",
+      "pass": true,
+      "detail": "clear cone half-angle 62.9 deg (first obstruction: hoop M1)"
+    },
+    {
+      "check": "motors can reach maxVelocity on 4S",
+      "pass": true,
+      "detail": "natural full-throttle 2527 rad/s >= cap 1897 rad/s"
+    },
+    {
+      "check": "motor current at maxVelocity within peak rating",
+      "pass": true,
+      "detail": "10.1 A per motor"
+    },
+    {
+      "check": "rolling tilt: closed form = numeric root",
+      "pass": true,
+      "detail": "3.018255 deg vs 3.018255 deg"
+    },
+    {
+      "check": "no wheelie / lift-off at the locked rolling point",
+      "pass": true,
+      "detail": "front 2.071 N, rear 1.988 N"
+    }
+  ],
+  "inputs": {
+    "g": {
+      "value": 9.81,
+      "unit": "m/s^2",
+      "source": "Webots WorldInfo default; used in every test world"
+    },
+    "rho_air": {
+      "value": 1.225,
+      "unit": "kg/m^3",
+      "source": "ISA sea level, 15 C"
+    },
+    "prop_radius": {
+      "value": 0.0635,
+      "unit": "m",
+      "source": "user (2.5 in)"
+    },
+    "prop_blades": {
+      "value": 3,
+      "unit": "-",
+      "source": "user"
+    },
+    "prop_density": {
+      "value": 1150.0,
+      "unit": "kg/m^3",
+      "source": "PA12-CF printed, typical datasheet 1.10-1.20 g/cm^3"
+    },
+    "prop_hub_r_out": {
+      "value": 0.009,
+      "unit": "m",
+      "source": "assumed hub, M5 shaft"
+    },
+    "prop_hub_r_in": {
+      "value": 0.0025,
+      "unit": "m",
+      "source": "M5 shaft bore"
+    },
+    "prop_hub_height": {
+      "value": 0.007,
+      "unit": "m",
+      "source": "assumed hub height"
+    },
+    "prop_loop_chord": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed toroidal loop chord (to be replaced by CAD volume)"
+    },
+    "prop_loop_thickness": {
+      "value": 0.0012,
+      "unit": "m",
+      "source": "assumed mean loop thickness for printed PA12-CF"
+    },
+    "prop_loop_path_factor": {
+      "value": 1.05,
+      "unit": "-",
+      "source": "assumed curvature allowance on each loop leg"
+    },
+    "prop_loop_tip_arc": {
+      "value": 0.012,
+      "unit": "m",
+      "source": "assumed arc length joining the two legs at the tip"
+    },
+    "anchor_thrust_g": {
+      "value": 1359.0,
+      "unit": "g",
+      "source": "Skystars KOKO 2207 1950KV + Gemfan 51433-3, 100% throttle (6S); firstquadcopter.com review as summarised by web search, page itself not reachable from this environment"
+    },
+    "anchor_rpm": {
+      "value": 31268.0,
+      "unit": "rpm",
+      "source": "same source"
+    },
+    "anchor_prop_diameter": {
+      "value": 0.12954,
+      "unit": "m",
+      "source": "Gemfan 51433-3 = 5.1 in"
+    },
+    "open_prop_figure_of_merit": {
+      "value": 0.6,
+      "unit": "-",
+      "source": "typical static FM of 5-inch tri-blades (0.55-0.65); sets Cp"
+    },
+    "toroidal_thrust_penalty": {
+      "value": 0.12,
+      "unit": "-",
+      "source": "user: ~12% lower static thrust efficiency than open props; modelled as Ct x 0.88 at equal rpm with Cp unchanged"
+    },
+    "motor_kv": {
+      "value": 1950.0,
+      "unit": "rpm/V",
+      "source": "user"
+    },
+    "motor_mass": {
+      "value": 0.0335,
+      "unit": "kg",
+      "source": "typical 2207 1950KV incl. leads, 31-35 g"
+    },
+    "motor_rm": {
+      "value": 0.055,
+      "unit": "ohm",
+      "source": "typical 2207 1950KV datasheets, 45-65 mOhm"
+    },
+    "motor_i0": {
+      "value": 1.5,
+      "unit": "A",
+      "source": "typical no-load current at 10 V"
+    },
+    "motor_i_peak": {
+      "value": 40.0,
+      "unit": "A",
+      "source": "typical 2207 peak current (10 s)"
+    },
+    "motor_bell_diameter": {
+      "value": 0.0279,
+      "unit": "m",
+      "source": "typical 2207 bell OD"
+    },
+    "motor_height": {
+      "value": 0.0195,
+      "unit": "m",
+      "source": "base to bell top, typical 2207"
+    },
+    "motor_bell_mass": {
+      "value": 0.013,
+      "unit": "kg",
+      "source": "rotating bell + magnets, typical"
+    },
+    "esc_efficiency": {
+      "value": 0.95,
+      "unit": "-",
+      "source": "BLHeli_32-class ESC"
+    },
+    "esc_voltage_factor": {
+      "value": 0.97,
+      "unit": "-",
+      "source": "max duty / FET drop"
+    },
+    "batt_cells": {
+      "value": 4,
+      "unit": "-",
+      "source": "user"
+    },
+    "batt_capacity_ah": {
+      "value": 1.5,
+      "unit": "Ah",
+      "source": "user"
+    },
+    "batt_cell_nominal_v": {
+      "value": 3.7,
+      "unit": "V",
+      "source": "LiPo nominal"
+    },
+    "batt_mass": {
+      "value": 0.185,
+      "unit": "kg",
+      "source": "typical 4S 1500 mAh 100C, 175-195 g"
+    },
+    "batt_r_pack": {
+      "value": 0.016,
+      "unit": "ohm",
+      "source": "typical 4S 1500 100C pack (4 mOhm/cell)"
+    },
+    "batt_size": {
+      "value": [
+        0.073,
+        0.035,
+        0.034
+      ],
+      "unit": "m",
+      "source": "typical 4S 1500 L x W x H"
+    },
+    "batt_usable_fraction": {
+      "value": 0.8,
+      "unit": "-",
+      "source": "land at ~3.5 V/cell resting"
+    },
+    "fc_mass": {
+      "value": 0.0075,
+      "unit": "kg",
+      "source": "30.5 mm F7 flight controller"
+    },
+    "fc_size": {
+      "value": [
+        0.036,
+        0.036,
+        0.005
+      ],
+      "unit": "m",
+      "source": "30.5 mm board"
+    },
+    "esc_mass": {
+      "value": 0.014,
+      "unit": "kg",
+      "source": "30.5 mm 4-in-1 45 A ESC"
+    },
+    "esc_size": {
+      "value": [
+        0.036,
+        0.036,
+        0.007
+      ],
+      "unit": "m",
+      "source": "30.5 mm board"
+    },
+    "rx_mass": {
+      "value": 0.0025,
+      "unit": "kg",
+      "source": "ELRS nano receiver + antenna"
+    },
+    "camera_mass": {
+      "value": 0.0045,
+      "unit": "kg",
+      "source": "19 mm micro camera, downward (needed for the visibility requirement; not in the user's list)"
+    },
+    "camera_size": {
+      "value": 0.019,
+      "unit": "m",
+      "source": "19 mm cube"
+    },
+    "camera_lens_protrusion": {
+      "value": 0.0025,
+      "unit": "m",
+      "source": "lens below the bottom plate"
+    },
+    "wiring_mass": {
+      "value": 0.014,
+      "unit": "kg",
+      "source": "XT60, capacitor, leads, battery strap"
+    },
+    "avionics_power_w": {
+      "value": 3.0,
+      "unit": "W",
+      "source": "FC 1.0 + RX 0.3 + camera 1.0 + ESC idle 0.7"
+    },
+    "cf_density": {
+      "value": 1550.0,
+      "unit": "kg/m^3",
+      "source": "carbon-fibre/epoxy laminate"
+    },
+    "arm_width": {
+      "value": 0.014,
+      "unit": "m",
+      "source": "typical 5-inch arm"
+    },
+    "arm_thickness": {
+      "value": 0.005,
+      "unit": "m",
+      "source": "typical 5-inch arm"
+    },
+    "arm_r_inner": {
+      "value": 0.02,
+      "unit": "m",
+      "source": "arm starts inside centre plate"
+    },
+    "arm_overhang": {
+      "value": 0.009,
+      "unit": "m",
+      "source": "motor pad beyond motor axis"
+    },
+    "center_plate": {
+      "value": [
+        0.095,
+        0.046,
+        0.005
+      ],
+      "unit": "m",
+      "source": "unibody centre section"
+    },
+    "top_plate": {
+      "value": [
+        0.095,
+        0.04,
+        0.002
+      ],
+      "unit": "m",
+      "source": "top plate"
+    },
+    "standoff_height": {
+      "value": 0.025,
+      "unit": "m",
+      "source": "arm top to top-plate bottom"
+    },
+    "frame_hardware_mass": {
+      "value": 0.012,
+      "unit": "kg",
+      "source": "standoffs, screws, nuts"
+    },
+    "stack_gap": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "grommet gap between boards"
+    },
+    "prop_tip_clearance_min": {
+      "value": 0.008,
+      "unit": "m",
+      "source": "user: hoop must clear prop tips by >= 8 mm"
+    },
+    "rim_radial_thickness": {
+      "value": 0.0015,
+      "unit": "m",
+      "source": "assumed thin CF rim"
+    },
+    "rim_width": {
+      "value": 0.008,
+      "unit": "m",
+      "source": "assumed rim width (along body y)"
+    },
+    "tread_thickness": {
+      "value": 0.002,
+      "unit": "m",
+      "source": "user: 2 mm TPU tread"
+    },
+    "tread_width": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "assumed crowned tread, narrower than rim"
+    },
+    "tpu_density": {
+      "value": 1210.0,
+      "unit": "kg/m^3",
+      "source": "TPU 95A"
+    },
+    "hoop_fork_mass": {
+      "value": 0.003,
+      "unit": "kg",
+      "source": "printed PA12-CF fork from motor mount"
+    },
+    "hoop_roller_set_mass": {
+      "value": 0.0015,
+      "unit": "kg",
+      "source": "4x MR63ZZ bearings + 2 pins"
+    },
+    "hoop_roller_angle_deg": {
+      "value": 35.0,
+      "unit": "deg",
+      "source": "roller pairs at +/-35 deg from bottom dead centre"
+    },
+    "hoop_roller_radius": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "MR63 OD 6 mm"
+    },
+    "hoop_mass_fraction_max": {
+      "value": 0.15,
+      "unit": "-",
+      "source": "user: hoop assemblies < 15% of AUW"
+    },
+    "hoop_gap_min": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed gap between coplanar front/rear hoops"
+    },
+    "prop_gap_min": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed gap between adjacent prop discs"
+    },
+    "ground_clearance_min": {
+      "value": 0.025,
+      "unit": "m",
+      "source": "user"
+    },
+    "camera_half_fov_required_deg": {
+      "value": 60.0,
+      "unit": "deg",
+      "source": "assumed 120 deg downward FOV"
+    },
+    "twr_target": {
+      "value": 2.6,
+      "unit": "-",
+      "source": "user: max thrust-to-weight at 100% throttle"
+    },
+    "hover_throttle_target": {
+      "value": [
+        0.45,
+        0.5
+      ],
+      "unit": "-",
+      "source": "user"
+    },
+    "crr": {
+      "value": 0.02,
+      "unit": "-",
+      "source": "user: flat asphalt"
+    },
+    "lift_fraction_range": {
+      "value": [
+        0.25,
+        0.3
+      ],
+      "unit": "-",
+      "source": "user: hover-assist lift while rolling"
+    },
+    "lift_fraction_locked": {
+      "value": 0.275,
+      "unit": "-",
+      "source": "midpoint of user range"
+    },
+    "mu_lateral_tread": {
+      "value": 0.8,
+      "unit": "-",
+      "source": "TPU on dry asphalt, typical"
+    },
+    "cd_body": {
+      "value": 1.05,
+      "unit": "-",
+      "source": "bluff box"
+    },
+    "cd_hoop_edge": {
+      "value": 1.2,
+      "unit": "-",
+      "source": "thin flat band edge-on"
+    },
+    "cd_motor": {
+      "value": 1.0,
+      "unit": "-",
+      "source": "short cylinder"
+    },
+    "rear_hoop_shielding": {
+      "value": 0.5,
+      "unit": "-",
+      "source": "rear hoops in the front hoops' wake"
+    },
+    "accel_margin": {
+      "value": 0.5,
+      "unit": "m/s^2",
+      "source": "assumed target acceleration for the tilt table"
+    },
+    "bump_height": {
+      "value": 0.005,
+      "unit": "m",
+      "source": "example road bump"
+    },
+    "bump_speed": {
+      "value": 2.0,
+      "unit": "m/s",
+      "source": "example speed over the bump"
+    }
+  },
+  "verification": {
+    "date": "2026-12-15",
+    "webots_version": "R2025a",
+    "generator": "analysis/verify_step1.py",
+    "monte_carlo_samples_per_part": 200000,
+    "tests": [
+      {
+        "name": "mass sum (MC)",
+        "expected": "0.570756 kg",
+        "measured": "0.570756 kg",
+        "error": "1.4e-07 kg",
+        "pass": true
+      },
+      {
+        "name": "CG (MC)",
+        "expected": "[0.103, -0.0, -2.497] mm",
+        "measured": "[0.092, -0.005, -2.504] mm",
+        "error": "0.011 mm",
+        "pass": true
+      },
+      {
+        "name": "Ixx (MC)",
+        "expected": "2.11602e-03",
+        "measured": "2.11616e-03",
+        "error": "+0.01%",
+        "pass": true
+      },
+      {
+        "name": "Iyy (MC)",
+        "expected": "2.38328e-03",
+        "measured": "2.38231e-03",
+        "error": "-0.04%",
+        "pass": true
+      },
+      {
+        "name": "Izz (MC)",
+        "expected": "3.72316e-03",
+        "measured": "3.72281e-03",
+        "error": "-0.01%",
+        "pass": true
+      },
+      {
+        "name": "Webots hover: vertical accel",
+        "expected": "0 m/s\u00b2",
+        "measured": "-0.0000 m/s\u00b2",
+        "error": "-0.0000",
+        "pass": true
+      },
+      {
+        "name": "Webots hover: angular accel",
+        "expected": "0 rad/s\u00b2",
+        "measured": "[0.0, 0.0, 0.0]",
+        "error": "max 0.0000",
+        "pass": true
+      },
+      {
+        "name": "Webots 100% throttle: vertical accel",
+        "expected": "15.6960 m/s\u00b2 (TWR 2.6)",
+        "measured": "15.6958 m/s\u00b2",
+        "error": "-0.00%",
+        "pass": true
+      },
+      {
+        "name": "Webots roll torque \u2192 \u03b1x",
+        "expected": "+4.7259 rad/s\u00b2",
+        "measured": "+4.7259 rad/s\u00b2",
+        "error": "-0.00%, cross-axis 0.002",
+        "pass": true
+      },
+      {
+        "name": "Webots Gyro sign on roll",
+        "expected": "same sign as \u03b1",
+        "measured": "+0.4726 rad/s",
+        "error": "",
+        "pass": true
+      },
+      {
+        "name": "Webots pitch torque \u2192 \u03b1y",
+        "expected": "+4.1959 rad/s\u00b2",
+        "measured": "+4.1959 rad/s\u00b2",
+        "error": "+0.00%, cross-axis 0.000",
+        "pass": true
+      },
+      {
+        "name": "Webots Gyro sign on pitch",
+        "expected": "same sign as \u03b1",
+        "measured": "+0.4196 rad/s",
+        "error": "",
+        "pass": true
+      },
+      {
+        "name": "Webots yaw torque \u2192 \u03b1z",
+        "expected": "+0.5372 rad/s\u00b2",
+        "measured": "+0.5372 rad/s\u00b2",
+        "error": "-0.00%, cross-axis 0.000",
+        "pass": true
+      },
+      {
+        "name": "Webots Gyro sign on yaw",
+        "expected": "same sign as \u03b1",
+        "measured": "+0.0537 rad/s",
+        "error": "",
+        "pass": true
+      },
+      {
+        "name": "InertialUnit Z-Y-X convention [10, 0, 0]",
+        "expected": "[10, 0, 0]",
+        "measured": "[10.0, 0.0, 0.0]",
+        "error": "0.000\u00b0",
+        "pass": true
+      },
+      {
+        "name": "InertialUnit Z-Y-X convention [0, 10, 0]",
+        "expected": "[0, 10, 0]",
+        "measured": "[0.0, 10.0, 0.0]",
+        "error": "0.000\u00b0",
+        "pass": true
+      },
+      {
+        "name": "InertialUnit Z-Y-X convention [0, 0, 30]",
+        "expected": "[0, 0, 30]",
+        "measured": "[0.0, 0.0, 30.0]",
+        "error": "0.000\u00b0",
+        "pass": true
+      },
+      {
+        "name": "InertialUnit Z-Y-X convention [5, 10, 30]",
+        "expected": "[5, 10, 30]",
+        "measured": "[5.0, 10.0, 30.0]",
+        "error": "0.000\u00b0",
+        "pass": true
+      },
+      {
+        "name": "+pitch is nose down",
+        "expected": "body x-axis z-component < 0",
+        "measured": "-0.1736",
+        "error": "",
+        "pass": true
+      },
+      {
+        "name": "+roll is left side up",
+        "expected": "body y-axis z-component > 0",
+        "measured": "+0.1736",
+        "error": "",
+        "pass": true
+      }
+    ],
+    "plots": [
+      "analysis/step1_layout.png",
+      "analysis/step1_thrust_model.png",
+      "analysis/step1_rolling.png"
+    ]
+  }
+}

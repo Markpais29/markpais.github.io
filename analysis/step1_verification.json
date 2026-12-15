@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-15",
+  "webots_version": "R2025a",
+  "generator": "analysis/verify_step1.py",
+  "monte_carlo_samples_per_part": 200000,
+  "tests": [
+    {
+      "name": "mass sum (MC)",
+      "expected": "0.570756 kg",
+      "measured": "0.570756 kg",
+      "error": "1.4e-07 kg",
+      "pass": true
+    },
+    {
+      "name": "CG (MC)",
+      "expected": "[0.103, -0.0, -2.497] mm",
+      "measured": "[0.092, -0.005, -2.504] mm",
+      "error": "0.011 mm",
+      "pass": true
+    },
+    {
+      "name": "Ixx (MC)",
+      "expected": "2.11602e-03",
+      "measured": "2.11616e-03",
+      "error": "+0.01%",
+      "pass": true
+    },
+    {
+      "name": "Iyy (MC)",
+      "expected": "2.38328e-03",
+      "measured": "2.38231e-03",
+      "error": "-0.04%",
+      "pass": true
+    },
+    {
+      "name": "Izz (MC)",
+      "expected": "3.72316e-03",
+      "measured": "3.72281e-03",
+      "error": "-0.01%",
+      "pass": true
+    },
+    {
+      "name": "Webots hover: vertical accel",
+      "expected": "0 m/s\u00b2",
+      "measured": "-0.0000 m/s\u00b2",
+      "error": "-0.0000",
+      "pass": true
+    },
+    {
+      "name": "Webots hover: angular accel",
+      "expected": "0 rad/s\u00b2",
+      "measured": "[0.0, 0.0, 0.0]",
+      "error": "max 0.0000",
+      "pass": true
+    },
+    {
+      "name": "Webots 100% throttle: vertical accel",
+      "expected": "15.6960 m/s\u00b2 (TWR 2.6)",
+      "measured": "15.6958 m/s\u00b2",
+      "error": "-0.00%",
+      "pass": true
+    },
+    {
+      "name": "Webots roll torque \u2192 \u03b1x",
+      "expected": "+4.7259 rad/s\u00b2",
+      "measured": "+4.7259 rad/s\u00b2",
+      "error": "-0.00%, cross-axis 0.002",
+      "pass": true
+    },
+    {
+      "name": "Webots Gyro sign on roll",
+      "expected": "same sign as \u03b1",
+      "measured": "+0.4726 rad/s",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Webots pitch torque \u2192 \u03b1y",
+      "expected": "+4.1959 rad/s\u00b2",
+      "measured": "+4.1959 rad/s\u00b2",
+      "error": "+0.00%, cross-axis 0.000",
+      "pass": true
+    },
+    {
+      "name": "Webots Gyro sign on pitch",
+      "expected": "same sign as \u03b1",
+      "measured": "+0.4196 rad/s",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Webots yaw torque \u2192 \u03b1z",
+      "expected": "+0.5372 rad/s\u00b2",
+      "measured": "+0.5372 rad/s\u00b2",
+      "error": "-0.00%, cross-axis 0.000",
+      "pass": true
+    },
+    {
+      "name": "Webots Gyro sign on yaw",
+      "expected": "same sign as \u03b1",
+      "measured": "+0.0537 rad/s",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "InertialUnit Z-Y-X convention [10, 0, 0]",
+      "expected": "[10, 0, 0]",
+      "measured": "[10.0, 0.0, 0.0]",
+      "error": "0.000\u00b0",
+      "pass": true
+    },
+    {
+      "name": "InertialUnit Z-Y-X convention [0, 10, 0]",
+      "expected": "[0, 10, 0]",
+      "measured": "[0.0, 10.0, 0.0]",
+      "error": "0.000\u00b0",
+      "pass": true
+    },
+    {
+      "name": "InertialUnit Z-Y-X convention [0, 0, 30]",
+      "expected": "[0, 0, 30]",
+      "measured": "[0.0, 0.0, 30.0]",
+      "error": "0.000\u00b0",
+      "pass": true
+    },
+    {
+      "name": "InertialUnit Z-Y-X convention [5, 10, 30]",
+      "expected": "[5, 10, 30]",
+      "measured": "[5.0, 10.0, 30.0]",
+      "error": "0.000\u00b0",
+      "pass": true
+    },
+    {
+      "name": "+pitch is nose down",
+      "expected": "body x-axis z-component < 0",
+      "measured": "-0.1736",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "+roll is left side up",
+      "expected": "body y-axis z-component > 0",
+      "measured": "+0.1736",
+      "error": "",
+      "pass": true
+    }
+  ],
+  "plots": [
+    "analysis/step1_layout.png",
+    "analysis/step1_thrust_model.png",
+    "analysis/step1_rolling.png"
+  ]
+}

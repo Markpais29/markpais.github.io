@@ -7,6 +7,13 @@ This repository holds the hybrid air-ground drone project: a 5-inch quad with to
   - the exact file paths created or modified;
   - verified numerical parameters;
   - assumptions and coordinate conventions.
-- Use the conventions in `PROJECT_STATE.md` section 4 everywhere: Webots ENU world, FLU body frame, SI units, metres in meshes.
+- Use the conventions in `PROJECT_STATE.md` section 4 everywhere: Webots ENU world, FLU body frame, SI units, metres in meshes, motor numbering M1 FR CCW, M2 RR CW, M3 RL CCW, M4 FL CW.
+- No magic numbers. CAD and Webots code read `docs/specs.json`. To change a number, change an input in `docs/derive_specs.py`, then re-run it, `analysis/verify_step1.py`, and it again.
 - A number counts as verified only when a script or Webots produced it. Otherwise list it as an assumption.
 - Work one step at a time. Wait for the user's next step before starting it.
+
+## Tools
+
+- In cloud sessions on the `markpais.github.io` environment, the setup script installs Webots at `/opt/webots` and the webotMCP server at `/opt/webotMCP`.
+- Before using the `webots` MCP server (registered in `.mcp.json`), start a virtual display: `Xvfb :99 -screen 0 1280x720x24 &`.
+- Headless runs: `xvfb-run -a /opt/webots/webots --batch --mode=fast --no-rendering --stdout --stderr --minimize <world>`.

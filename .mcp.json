@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "webots": {
+      "command": "${WEBOTS_MCP_PYTHON:-/opt/webotMCP/.venv/bin/python}",
+      "args": ["${WEBOTS_MCP_DIR:-/opt/webotMCP}/server/main.py"],
+      "env": {
+        "WEBOTS_HOME": "${WEBOTS_HOME:-/opt/webots}",
+        "DISPLAY": "${DISPLAY:-:99}"
+      }
+    }
+  }
+}
