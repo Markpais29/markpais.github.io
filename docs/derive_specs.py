@@ -21,6 +21,7 @@ z up), SI units, body origin = centroid of the 4 rotor hub centres.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from datetime import date
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 VERIFICATION_FILE = ROOT / "analysis" / "step1_verification.json"
 CAD_FILE = ROOT / "cad" / "cad_properties.json"
-SPEC_VERSION = "1.1.0"
+SPEC_VERSION = "1.2.0"
 
 
 # ----------------------------------------------------------------------------
@@ -51,7 +52,8 @@ INPUTS = {
     "prop_density": (1150.0, "kg/m^3", "PA12-CF printed, typical datasheet 1.10-1.20 g/cm^3"),
     "prop_hub_r_out": (0.009, "m", "hub outer radius"),
     "prop_hub_r_in": (0.0025, "m", "M5 shaft bore"),
-    "prop_hub_height": (0.009, "m", "Step 2 CAD: raised from 7 to 9 mm so the loops clear the motor bell"),
+    "prop_hub_height": (0.0105, "m", "user (Step 3 prep): hub extended 1.5 mm downward (9 -> 10.5 mm) so the loops clear the bell by ~1.9 mm"),
+    "prop_hub_center_z": (-0.00075, "m", "hub centre below the blade plane (top stays at +4.5 mm, bottom moves to -6.0 mm)"),
     "prop_pitch": (0.1092, "m", "4.3 in, typical 5-inch tri-blade pitch; assumed for the toroidal loop"),
     "prop_loop_width": (0.016, "m", "Step 2 CAD: tangential spacing between the loop's two legs"),
     "prop_loop_leg_stagger": (0.003, "m", "Step 2 CAD: leading leg this much higher than trailing leg"),
@@ -155,6 +157,23 @@ INPUTS = {
     "hop_throttle_range": ((0.65, 0.75), "-", "user decision D4: micro-hop pulse, thrust-normalized throttle"),
     "hop_pulse_s": (0.10, "s", "assumed micro-hop pulse length"),
     "hop_coast_lift_fraction": (0.80, "-", "assumed thrust (fraction of weight) held after the pulse while yawing"),
+    "hoop_bearing_damping": (0.0008, "N*m*s/rad", "user (Step 3): passive hoop HingeJoint dampingConstant"),
+    "hoop_bearing_damping_realistic": (2.0e-6, "N*m*s/rad", "estimate for a low-friction roller-supported rim (keeps bearing drag < 5% of push at 4.9 m/s)"),
+    # Webots contact and world (Step 3)
+    "webots_basic_time_step_ms": (4, "ms", "user (Step 3): 250 Hz physics"),
+    "webots_spawn_preload": (0.00005, "m", "Webots test: an exactly tangent spawn picks up front and rear contacts one step apart "
+                                          "(0.07 deg kick); spawning 0.05 mm low makes all 4 contacts start together"),
+    "tread_bounce": (0.02, "-", "user (Step 3)"),
+    "tread_soft_cfm": (0.0001, "-", "user (Step 3)"),
+    "body_ground_friction": (0.6, "-", "CF/PA12 on asphalt, typical"),
+    "camera_resolution": ((640, 480), "px", "user (Step 3)"),
+    "camera_fov_deg": (120.0, "deg", "horizontal FOV, matches the 120 deg clear-cone requirement"),
+    "arena_track_length": (35.0, "m", "user (Step 3)"),
+    "arena_track_width": (1.5, "m", "assumed: equals the barrier length so the barrier spans the track"),
+    "arena_marker_spacing": (2.0, "m", "user (Step 3)"),
+    "arena_start_x": (0.0, "m", "drone spawn x (track runs from x = -2.5 to +32.5)"),
+    "arena_barrier_x": (10.0, "m", "user (Step 3)"),
+    "arena_barrier_size": ((0.20, 1.5, 0.45), "m", "user (Step 3): 0.45 m tall x 1.5 m long (across the track); 0.20 m thick assumed"),
     "cd_body": (1.05, "-", "bluff box"),
     "cd_hoop_edge": (1.2, "-", "thin flat band edge-on"),
     "cd_motor": (1.0, "-", "short cylinder"),
@@ -336,7 +355,7 @@ def derive():
     motor_radius_from_center = math.hypot(X, Y)
 
     # ------------------------------------------------------------------ vertical stack (relative to each hub)
-    rel_bell_top = -v("prop_hub_height") / 2
+    rel_bell_top = v("prop_hub_center_z") - v("prop_hub_height") / 2
     rel_arm_top = rel_bell_top - v("motor_height")
     rel_arm_center = rel_arm_top - v("arm_thickness") / 2
     rel_arm_bottom = rel_arm_top - v("arm_thickness")
@@ -425,7 +444,7 @@ def derive():
                           {"type": "cylinder", "r_in": 0, "r_out": r_bell, "h": v("motor_height"), "axis": "z"}, rotor=name))
         parts.append(Part(f"prop {name} loops", "props", m_blades, hub, radial_blades_inertia(m_blades, r_hub, r_p),
                           {"type": "radial", "r1": r_hub, "r2": r_p}, rotor=name))
-        parts.append(Part(f"prop {name} hub", "props", m_hub, hub,
+        parts.append(Part(f"prop {name} hub", "props", m_hub, hub + [0, 0, v("prop_hub_center_z")],
                           tube_inertia(m_hub, v("prop_hub_r_in"), r_hub, v("prop_hub_height"), "z"),
                           {"type": "cylinder", "r_in": v("prop_hub_r_in"), "r_out": r_hub, "h": v("prop_hub_height"), "axis": "z"},
                           rotor=name))
@@ -444,21 +463,44 @@ def derive():
                                   hub + [sx * rho_r * math.sin(gam), 0, -rho_r * math.cos(gam)], np.zeros((3, 3)),
                                   {"type": "point"}, rotor=name))
 
+    # ------------------------------------------------------------------ adopt CAD-measured masses and tensors (Step 3 prep)
+    inputs_hash = hashlib.sha256(json.dumps({k: val[0] for k, val in INPUTS.items()}, sort_keys=True).encode()).hexdigest()[:16]
+    cad_in = json.loads(CAD_FILE.read_text()) if CAD_FILE.exists() else None
+    cad_ok = bool(cad_in and cad_in.get("spec_inputs_hash") == inputs_hash and "for_spec" in cad_in)
+    mass_parts = list(parts)
+    fs = cad_in["for_spec"] if cad_ok else None
+    if cad_ok:
+        def cad_part(name, group, rec, hub, Rm=np.eye(3), rotor=None):
+            com = np.asarray(hub, float) + Rm @ np.array(rec["com_m"])
+            return Part(name, group, rec["mass_kg"], com, Rm @ np.array(rec["inertia_kg_m2"]) @ Rm.T, {"type": "inertia"}, rotor=rotor)
+
+        def replaced(p):
+            return (p.group == "frame" and p.name != "standoffs + hardware") or p.name.startswith("prop ") or p.name.endswith("rotor cradle")
+        mass_parts = [p for p in parts if not replaced(p)]
+        mass_parts.append(cad_part("frame CF solid (CAD)", "frame", fs["frame_cf"], np.zeros(3)))
+        for name, _, mx, my, mz, spin in motors:
+            hub = np.array([mx, my, mz])
+            mass_parts.append(cad_part(f"prop {name} (CAD)", "props", fs["prop_ccw" if spin > 0 else "prop_cw"], hub, rotor=name))
+            mass_parts.append(cad_part(f"hoop {name} rotor cradle (CAD)", "hoops", fs["cradle"], hub,
+                                       np.eye(3) if my > 0 else np.diag([-1.0, -1.0, 1.0]), rotor=name))
+    check("CAD-measured masses and inertia tensors adopted (CAD built from the current inputs)", cad_ok,
+          f"inputs hash {inputs_hash}; CAD hash {cad_in.get('spec_inputs_hash') if cad_in else None}")
+
     # ------------------------------------------------------------------ mass budget
     groups = {}
-    for p in parts:
+    for p in mass_parts:
         groups[p.group] = groups.get(p.group, 0.0) + p.mass
-    auw = sum(p.mass for p in parts)
+    auw = sum(p.mass for p in mass_parts)
     weight = auw * g
     hoop_fraction = groups["hoops"] / auw
     check("hoop assemblies < 15% of AUW", hoop_fraction < v("hoop_mass_fraction_max"), f"{hoop_fraction * 100:.2f}% of AUW")
 
     # ------------------------------------------------------------------ mass properties
-    m_all, cg, i_rigid = composite(parts)
-    hoop_own_spin = sum(p.inertia[1, 1] for p in parts if p.rotates_with_hoop)
+    m_all, cg, i_rigid = composite(mass_parts)
+    hoop_own_spin = sum(p.inertia[1, 1] for p in mass_parts if p.rotates_with_hoop)
     i_flight = i_rigid.copy()
     i_flight[1, 1] -= hoop_own_spin
-    m_body, cg_body, i_body = composite([p for p in parts if not p.rotates_with_hoop])
+    m_body, cg_body, i_body = composite([p for p in mass_parts if not p.rotates_with_hoop])
     m_hoop_rot = m_rim + m_tread
     i_hoop_rot = np.diag([rim_props["i_diam"] + tread_props["i_diam"], rim_props["i_axis"] + tread_props["i_axis"],
                           rim_props["i_diam"] + tread_props["i_diam"]])
@@ -582,7 +624,8 @@ def derive():
     hover_minutes = energy_usable_wh / p_hover * 60
     check("motor current at maxVelocity within peak rating", e_max["current_a"] <= v("motor_i_peak"),
           f"{e_max['current_a']:.1f} A per motor")
-    j_prop = radial_blades_inertia(m_blades, r_hub, r_p)[2, 2] + tube_inertia(m_hub, v("prop_hub_r_in"), r_hub, v("prop_hub_height"), "z")[2, 2]
+    j_prop = (fs["prop_ccw"]["inertia_kg_m2"][2][2] if cad_ok else
+              radial_blades_inertia(m_blades, r_hub, r_p)[2, 2] + tube_inertia(m_hub, v("prop_hub_r_in"), r_hub, v("prop_hub_height"), "z")[2, 2])
     j_rotor = v("motor_bell_mass") * r_bell**2 + j_prop
     accel_hover = (kt_motor * v("motor_i_peak") - kQ * w_hover**2) / j_rotor
     motor_accel = math.floor(accel_hover / 500) * 500
@@ -620,6 +663,12 @@ def derive():
     def drag(speed):
         return 0.5 * rho * cda * speed**2
 
+    k_bearing = 4 * v("hoop_bearing_damping") / r_hoop**2  # N per (m/s): viscous hoop-bearing drag of all 4 hoops
+
+    def top_speed(f_rest, kb):
+        a2, a1 = 0.5 * rho * cda, kb
+        return (-a1 + math.sqrt(a1 * a1 + 4 * a2 * f_rest)) / (2 * a2) if f_rest > 0 else 0.0
+
     cg_w = world(cg)
     prop_w = [world([mx, my, mz]) for _, _, mx, my, mz, _ in motors]
     x_front = world([X, 0, delta])[0]
@@ -634,7 +683,7 @@ def derive():
                       [-(x_front - cg_w[0]) + cg_w[2] * crr, -(x_rear - cg_w[0]) + cg_w[2] * crr]])
         b = np.array([weight - t_total * tdir[2], -m_thrust])
         nf, nr = np.linalg.solve(a, b)
-        f_net = t_total * tdir[0] - crr * (nf + nr) - drag(speed)
+        f_net = t_total * tdir[0] - crr * (nf + nr) - drag(speed) - k_bearing * speed
         u_t = t_total / (4 * t_max)
         f_rest = t_total * tdir[0] - crr * (nf + nr)
         return {"lift_fraction": lmb, "speed_m_s": speed, "thrust_total_n": t_total, "thrust_per_motor_n": t_total / 4,
@@ -642,7 +691,9 @@ def derive():
                 "throttle_speed_normalized": math.sqrt(u_t), "normal_front_pair_n": nf, "normal_rear_pair_n": nr,
                 "forward_thrust_n": t_total * tdir[0], "rolling_resistance_n": crr * (nf + nr),
                 "accel_m_s2": f_net / auw,
-                "top_speed_m_s": math.sqrt(2 * f_rest / (rho * cda)) if f_rest > 0 else 0.0}
+                "top_speed_m_s": top_speed(f_rest, k_bearing),
+                "top_speed_no_bearing_drag_m_s": top_speed(f_rest, 0.0),
+                "top_speed_realistic_bearing_m_s": top_speed(f_rest, 4 * v("hoop_bearing_damping_realistic") / r_hoop**2)}
 
     lam_start = crr / (math.tan(th_g) + crr)
     stance_table = [stance_state(l_) for l_ in (lam_start, 0.15, 0.20, lam_lo, lam, lam_hi)]
@@ -651,7 +702,7 @@ def derive():
           f"front {locked['normal_front_pair_n']:.3f} N, rear {locked['normal_rear_pair_n']:.3f} N")
     cruise_table = []
     for spd in (1.0, 2.0, 3.0, 4.0, 5.0):
-        l_ = (crr * weight + drag(spd)) / (weight * (math.tan(th_g) + crr))
+        l_ = (crr * weight + drag(spd) + k_bearing * spd) / (weight * (math.tan(th_g) + crr))
         cruise_table.append({**stance_state(l_, spd), "note": "steady cruise (accel 0)"})
 
     # reference: minimum thrust tilt for a lift fraction (independent of mechanism)
@@ -729,7 +780,7 @@ def derive():
               for name, _, mx, my, mz, _ in motors}
 
     specs = {
-        "meta": {"spec_version": SPEC_VERSION, "step": 2, "generated": str(date.today()),
+        "meta": {"spec_version": SPEC_VERSION, "step": 3, "generated": str(date.today()), "inputs_hash": inputs_hash,
                  "generator": "docs/derive_specs.py", "units": "SI (m, kg, s, N, N*m, rad, rad/s, V, A, W)"},
         "conventions": {
             "world_frame": "Webots ENU: +x East, +y North, +z Up; gravity -z",
@@ -747,20 +798,26 @@ def derive():
         "mass_budget": {
             "parts": [{"name": p.name, "group": p.group, "mass_kg": r6(p.mass), "mass_g": r6(p.mass * 1000),
                        "position_m": r6(p.pos), "rotates_with_hoop": p.rotates_with_hoop, "shape": p.shape,
-                       "inertia_own_kg_m2": r6(p.inertia)} for p in parts],
+                       "inertia_own_kg_m2": r6(p.inertia)} for p in mass_parts],
+            "cad_masses_adopted": cad_ok,
             "groups_kg": {k: r6(val) for k, val in groups.items()},
             "groups_g": {k: r6(val * 1000) for k, val in groups.items()},
-            "prop_each": {"loops_kg": r6(m_blades), "hub_kg": r6(m_hub), "total_kg": r6(m_prop), "method": "analytic estimate"},
-            "hoop_each": {"rim_kg": r6(m_rim), "tread_kg": r6(m_tread), "cradle_kg": v("cradle_mass"),
-                          "rollers_pins_kg": v("roller_set_mass"), "total_kg": r6(m_hoop_assembly),
-                          "method": "rim and tread exact (revolved profiles); cradle allowance"},
+            "prop_each": {"loops_kg": r6(m_blades), "hub_kg": r6(m_hub), "analytic_total_kg": r6(m_prop),
+                          "total_kg": r6(fs["prop_ccw"]["mass_kg"] if cad_ok else m_prop),
+                          "method": "CAD volume x PA12-CF density" if cad_ok else "analytic estimate (CAD not yet adopted)"},
+            "hoop_each": {"rim_kg": r6(m_rim), "tread_kg": r6(m_tread),
+                          "cradle_kg": r6(fs["cradle"]["mass_kg"] if cad_ok else v("cradle_mass")),
+                          "rollers_pins_kg": v("roller_set_mass"),
+                          "total_kg": r6(m_rim + m_tread + v("roller_set_mass") + (fs["cradle"]["mass_kg"] if cad_ok else v("cradle_mass"))),
+                          "method": "rim and tread exact (revolved profiles); cradle " + ("CAD volume x density" if cad_ok else "allowance")},
             "frame_kg": r6(groups["frame"]),
             "auw_kg": r6(auw), "auw_g": r6(auw * 1000), "weight_n": r6(weight),
             "hoop_fraction_of_auw": r6(hoop_fraction),
         },
         "geometry": {
             "prop": {"radius_m": r_p, "diameter_m": D, "blades": v("prop_blades"), "hub_r_out_m": r_hub,
-                     "hub_r_in_m": v("prop_hub_r_in"), "hub_height_m": v("prop_hub_height"), "pitch_m": v("prop_pitch"),
+                     "hub_r_in_m": v("prop_hub_r_in"), "hub_height_m": v("prop_hub_height"),
+                     "hub_center_z_m": v("prop_hub_center_z"), "pitch_m": v("prop_pitch"),
                      "loop_width_m": W_loop, "loop_leg_stagger_m": v("prop_loop_leg_stagger"),
                      "chord_root_m": v("prop_chord_root"), "chord_main_m": v("prop_chord_main"),
                      "chord_taper_radius_m": v("prop_chord_taper_radius"), "thickness_m": t_sec,
@@ -849,7 +906,27 @@ def derive():
                     "(PROJECT_STATE 5.1). Spin-up rate = min(acceleration, maxTorque / 1 kg*m^2) when the helix has no Physics "
                     "node (PROJECT_STATE 5.4), so maxTorque is large and acceleration carries the rotor dynamics.",
             "physical_peak_motor_torque_nm": r6(max_torque_motor),
-            "rest_pose": {"translation_m": [0.0, 0.0, r6(h0)], "rotation_axis_angle": [0.0, 1.0, 0.0, r6(th_g)]},
+            "rest_pose": {"translation_m": [0.0, 0.0, r6(h0 - v("webots_spawn_preload"))], "rotation_axis_angle": [0.0, 1.0, 0.0, r6(th_g)],
+                          "note": "origin height = R_hoop minus a 0.05 mm contact preload"},
+            "basicTimeStep_ms": v("webots_basic_time_step_ms"),
+            "hoop_joint": {"dampingConstant": v("hoop_bearing_damping"), "axis": [0, 1, 0],
+                           "equivalent_drag_n_per_m_s": r6(k_bearing),
+                           "note": "passive (no motor); PositionSensor only"},
+            "contact": {
+                "tread_on_asphalt": {"coulombFriction": [mu], "rollingFriction": [r6(crr * r_hoop), r6(crr * r_hoop), 0.0],
+                                     "bounce": v("tread_bounce"), "softCFM": v("tread_soft_cfm"),
+                                     "note": "isotropic mu (two-value friction locked lateral sliding on Cylinder hoops in a "
+                                             "Webots test); rollingFriction = Crr * R_hoop gave Crr 0.0200 in a Webots test"},
+                "body_on_ground": {"coulombFriction": [v("body_ground_friction")], "bounce": 0.05, "softCFM": v("tread_soft_cfm")},
+            },
+            "sensors_translation_m": r6(cg),
+            "camera": {"name": "down_camera", "translation_m": r6([cam_x, 0.0, z_cam_lens]),
+                       "rotation_axis_angle": [0.0, 1.0, 0.0, r6(math.pi / 2)], "width": v("camera_resolution")[0],
+                       "height": v("camera_resolution")[1], "fieldOfView_rad": r6(math.radians(v("camera_fov_deg"))),
+                       "note": "looks along body -z (down); in the 8 deg stance that is 8 deg forward of nadir"},
+            "arena": {"track_length_m": v("arena_track_length"), "track_width_m": v("arena_track_width"),
+                      "marker_spacing_m": v("arena_marker_spacing"), "start_x_m": v("arena_start_x"),
+                      "barrier_x_m": v("arena_barrier_x"), "barrier_size_m": list(v("arena_barrier_size"))},
         },
         "mixer": {
             "order": ["M1", "M2", "M3", "M4"],

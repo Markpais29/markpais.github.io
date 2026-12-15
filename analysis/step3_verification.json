@@ -1,0 +1,366 @@
+{
+  "date": "2026-12-15",
+  "generator": "analysis/verify_step3.py",
+  "world": "webots/worlds/test_arena.wbt",
+  "webots_version": "R2025a",
+  "spec_version": "1.2.0",
+  "tests": [
+    {
+      "name": "spawn pitch (8 deg stance)",
+      "expected": "8.000 deg",
+      "measured": "8.0000 deg",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "spawn: all 4 hoop bottoms on z = 0 (0.05 mm preload)",
+      "expected": "|z| < 0.5 mm",
+      "measured": "{'M1': -0.0402, 'M2': -0.0403, 'M3': -0.0403, 'M4': -0.0402}",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: no explosion (max speed)",
+      "expected": "< 0.02 m/s",
+      "measured": "0.00194 m/s",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: no explosion (max angular speed)",
+      "expected": "< 0.05 rad/s",
+      "measured": "0.00002 rad/s",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: no NaN",
+      "expected": "none",
+      "measured": "False",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: hoop penetration",
+      "expected": "> -1.0 mm",
+      "measured": "-0.0326 mm",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: all 4 hoops in contact with the track",
+      "expected": "4 hoops",
+      "measured": "{'M1': 2, 'M2': 2, 'M3': 2, 'M4': 2}",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: fuselage never touches the ground",
+      "expected": "no body contacts",
+      "measured": "False",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: horizontal drift",
+      "expected": "< 2 mm",
+      "measured": "0.0000 mm",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "settle: stance pitch held",
+      "expected": "8.0 \u00b1 0.2 deg",
+      "measured": "8.0000 deg",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "InertialUnit (roll, pitch, yaw)",
+      "expected": "[0, 8.0, 0] deg",
+      "measured": "[0.0, 8.0, 0.0]",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Gyro at rest",
+      "expected": "|w| < 0.01 rad/s",
+      "measured": "[0.0, -0.0, 0.0]",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Accelerometer = gravity in the pitched body frame",
+      "expected": "[-1.365, 0.0, 9.715] m/s\u00b2",
+      "measured": "[-1.365, 0.0, 9.715]",
+      "error": "0.000",
+      "pass": true
+    },
+    {
+      "name": "GPS at the CG",
+      "expected": "[-0.0006, -0.0, 0.0708]",
+      "measured": "[-0.0006, -0.0, 0.0708]",
+      "error": "0.000 mm",
+      "pass": true
+    },
+    {
+      "name": "Camera 640x480 delivers a non-blank image",
+      "expected": "640x480, std > 3",
+      "measured": "640x480, mean 154.8, std 44.8",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "4 propeller motors at spec maxVelocity",
+      "expected": "1885.55 rad/s",
+      "measured": "[1885.55, 1885.55, 1885.55, 1885.55]",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Hoop position sensors initialised",
+      "expected": "finite",
+      "measured": "[-0.0, -0.0, -0.0, -0.0]",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Prop hop: all 4 hoops leave the track",
+      "expected": "airborne > 0.1 s",
+      "measured": "0.328 s, max hoop height 36.9 mm",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Prop hop: balanced thrust keeps attitude",
+      "expected": "pitch 8.0\u00b13, roll \u00b12 deg, yaw rate < 0.5 rad/s",
+      "measured": "pitch 8.00..8.39, roll -0.00..0.00, yaw rate 0.000",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Landing: back on all 4 hoops at the stance, at rest",
+      "expected": "4 contacts, pitch 8.0\u00b10.3, speed < 0.02",
+      "measured": "{'M1': 2, 'M2': 2, 'M3': 2, 'M4': 2}, pitch 8.000, speed 0.0000",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Landing: no bounce after touchdown",
+      "expected": "rebound < 5 mm",
+      "measured": "touchdown vz -0.858 m/s, rebound -0.00 mm, airborne after touchdown 0 steps",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Prop hop: fuselage never touches the ground",
+      "expected": "no body contacts",
+      "measured": "False",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Passive coast matches Crr + hoop bearing drag",
+      "expected": "v 0.587 -> 0.116 m/s",
+      "measured": "v 0.587 -> 0.118 m/s",
+      "error": "+1.1%",
+      "pass": true
+    },
+    {
+      "name": "Lateral friction breakaway",
+      "expected": "mu = 0.5",
+      "measured": "mu = 0.533",
+      "error": "",
+      "pass": true
+    },
+    {
+      "name": "Webots console: no warnings or errors",
+      "expected": "none",
+      "measured": "none",
+      "error": "",
+      "pass": true
+    }
+  ],
+  "phases": {
+    "spawn": {
+      "t": 0.004,
+      "phase": "spawn",
+      "pos": [
+        2.521500803293053e-13,
+        -4.027803771770403e-16,
+        0.07495965386540365
+      ],
+      "vel": [
+        -1.3271947717465395e-07,
+        -9.44731860864874e-14,
+        0.0024134869298908616,
+        1.342076881382994e-12,
+        2.864154222556109e-05,
+        -3.418537731245652e-17
+      ],
+      "roll_deg": 3.1060413265656456e-13,
+      "pitch_deg": 7.999987074451586,
+      "yaw_deg": 4.3219818593934435e-14,
+      "hoop_bottom_mm": {
+        "M1": -0.04024282650917643,
+        "M2": -0.04034413746252519,
+        "M3": -0.04034413746181742,
+        "M4": -0.04024282650848254
+      },
+      "hoop_contacts": {
+        "M1": 2,
+        "M2": 2,
+        "M3": 2,
+        "M4": 2
+      },
+      "body_contacts": 0
+    },
+    "settle": {
+      "end": {
+        "t": 2.004,
+        "phase": "settle",
+        "pos": [
+          1.7314708694593506e-16,
+          -1.9718019341834582e-13,
+          0.07499836965059395
+        ],
+        "vel": [
+          9.222119452010219e-18,
+          -9.105519900745189e-14,
+          1.6300991174420025e-15,
+          1.272808979080791e-12,
+          -1.1042833421560605e-15,
+          -7.998827489377903e-17
+        ],
+        "roll_deg": 1.5159912935464653e-10,
+        "pitch_deg": 8.000013947583254,
+        "yaw_deg": 2.1093834873812343e-11,
+        "hoop_bottom_mm": {
+          "M1": -0.0013713116943231407,
+          "M2": -0.0013933693420592475,
+          "M3": -0.001393368992713695,
+          "M4": -0.001371311344991466
+        },
+        "hoop_contacts": {
+          "M1": 2,
+          "M2": 2,
+          "M3": 2,
+          "M4": 2
+        },
+        "body_contacts": 0
+      },
+      "max_speed": 0.0019367971093684141,
+      "max_ang_speed": 2.3556653390506487e-05,
+      "min_hoop_bottom_mm": -0.03255059424216167,
+      "any_body_contact": false,
+      "nan": false,
+      "imu_rpy_deg": [
+        1.5159912935464514e-10,
+        8.000013947583183,
+        2.1093834873812042e-11
+      ],
+      "gyro": [
+        1.260433178705167e-12,
+        -1.1042833421561652e-15,
+        1.7706186954281914e-13
+      ],
+      "accelerometer": [
+        -1.3652904852383165,
+        2.5707301374578026e-11,
+        9.714529422000714
+      ],
+      "gps": [
+        -0.0006445423786058332,
+        -1.8628779738196377e-13,
+        0.07083957956739548
+      ],
+      "hoop_position_sensors": [
+        -5.835907925681635e-07,
+        -5.835907961275576e-07,
+        -5.835907961275565e-07,
+        -5.835907925681868e-07
+      ],
+      "camera": {
+        "bytes": 1228800,
+        "mean": 154.79208754208753,
+        "std": 44.764308062763746
+      }
+    },
+    "hop": {
+      "max_hoop_bottom_mm": 36.91418530182393,
+      "airborne_steps": 82,
+      "airborne_s": 0.328,
+      "pitch_range_deg": [
+        8.000013177123318,
+        8.394037338422258
+      ],
+      "roll_range_deg": [
+        -3.0655562434209805e-09,
+        1.7335786068951758e-10
+      ],
+      "max_yaw_rate": 5.166501715915283e-10,
+      "forward_travel_m": 0.22135355223423941,
+      "touchdown_t": 2.412,
+      "touchdown_vz": -0.8576113391116479,
+      "rebound_mm_after_touchdown": -0.0013823638881221845,
+      "rebound_airborne_steps": 0,
+      "end": {
+        "t": 5.276,
+        "phase": "hop_settle",
+        "pos": [
+          0.22135355223423958,
+          -2.0158786116634866e-12,
+          0.07499836965059398
+        ],
+        "vel": [
+          2.445183333064981e-15,
+          -5.840580190225594e-14,
+          8.94003295393935e-16,
+          8.143749277148239e-13,
+          -1.508807271166339e-15,
+          -8.674224139602717e-17
+        ],
+        "roll_deg": -2.977395998561191e-09,
+        "pitch_deg": 8.000013947583255,
+        "yaw_deg": -2.393837614217237e-09,
+        "hoop_bottom_mm": {
+          "M1": -0.0013713080889987683,
+          "M2": -0.001393365736734875,
+          "M3": -0.0013933725980103118,
+          "M4": -0.0013713149502880828
+        },
+        "hoop_contacts": {
+          "M1": 2,
+          "M2": 2,
+          "M3": 2,
+          "M4": 2
+        },
+        "body_contacts": 0
+      },
+      "any_body_contact": false
+    },
+    "coast": {
+      "v_start": 0.5869067922643333,
+      "v_end": 0.1176640699609203,
+      "duration": 1.0,
+      "decel": 0.469242722303413,
+      "hoop_rates": [
+        9.80544858835503,
+        9.805125202650943,
+        9.805124025391233,
+        9.80544741109533
+      ]
+    },
+    "lateral": {
+      "breakaway_force_n": 2.94899064,
+      "breakaway_mu": 0.5333333333333333,
+      "max_roll_deg": 0.000504563978538312
+    }
+  },
+  "warnings": [],
+  "plots": [
+    "analysis/step3_bench.png",
+    "analysis/step3_down_camera.png",
+    "analysis/step3_arena_view.png"
+  ]
+}

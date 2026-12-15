@@ -66,6 +66,12 @@ def sample_part(part, n):
         h = (RNG.random(n) - 0.5) * s["h"]
         a, b = r * np.cos(th), r * np.sin(th)
         pts = {"z": np.c_[a, b, h], "y": np.c_[a, h, b], "x": np.c_[h, a, b]}[s["axis"]]
+    elif t == "inertia":  # CAD-measured tensor: equivalent 6-point set with the same mass, CoM and inertia
+        I = np.array(part["inertia_own_kg_m2"])
+        w_, V = np.linalg.eigh(I)
+        S = w_.sum() / 2 - w_  # second moments along principal axes
+        a = np.sqrt(np.maximum(3 * S / part["mass_kg"], 0))
+        pts = np.array([sg * a[k] * V[:, k] for k in range(3) for sg in (1, -1)])
     elif t == "radial":
         r = s["r1"] + RNG.random(n) * (s["r2"] - s["r1"])
         th = RNG.random(n) * 2 * math.pi

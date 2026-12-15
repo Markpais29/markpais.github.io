@@ -21,6 +21,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -83,7 +84,7 @@ def revolve_y(poly_mm, q):
 
 
 # ----------------------------------------------------------------------------- 1. rolling hoop
-def build_hoop(q=720, simplify_crown=False):
+def build_hoop(q=180, simplify_crown=False):  # 180 segments: <21,845 triangles (Webots shadow limit), chord error 0.011 mm
     rim = [[mm(r), mm(w)] for r, w in G["hoop"]["profile_rim_m"]]
     tread = [[mm(r), mm(w)] for r, w in G["hoop"]["profile_tread_m"]]
     if simplify_crown:
@@ -92,7 +93,7 @@ def build_hoop(q=720, simplify_crown=False):
 
 
 # ----------------------------------------------------------------------------- 2. toroidal prop
-def build_prop_ccw(n_leg=160, n_arc=60, m_sec=20, fine=True):
+def build_prop_ccw(n_leg=80, n_arc=30, m_sec=12, fine=True):  # sized for Webots (<100k vertices)
     P = G["prop"]
     rp, W, t, H = mm(P["radius_m"]), mm(P["loop_width_m"]), mm(P["thickness_m"]), mm(P["loop_leg_stagger_m"])
     r_hub, pitch = mm(P["hub_r_out_m"]), mm(P["pitch_m"])
@@ -145,8 +146,9 @@ def build_prop_ccw(n_leg=160, n_arc=60, m_sec=20, fine=True):
 
     def assemble(u2):
         loops = [from_arrays(*loop(u2, b * 2 * math.pi / P["blades"])) for b in range(P["blades"])]
-        hub = cyl(r_hub, mm(P["hub_height_m"]), q=96 if fine else 32)
-        bore = cyl(mm(P["hub_r_in_m"]), mm(P["hub_height_m"]) + 4, q=48 if fine else 16)
+        hz = mm(P["hub_center_z_m"])
+        hub = cyl(r_hub, mm(P["hub_height_m"]), center=(0, 0, hz), q=96 if fine else 32)
+        bore = cyl(mm(P["hub_r_in_m"]), mm(P["hub_height_m"]) + 4, center=(0, 0, hz), q=48 if fine else 16)
         return union(loops + [hub]) - bore
 
     # the chord leans outward around the tip turn, so iterate the tip-centre position until the swept radius = spec radius
@@ -184,7 +186,7 @@ def build_cradle(q=48):
         po_ = np.array([sx * rho_o * math.sin(gam), y_mid, -rho_o * math.cos(gam)])
         web = Manifold.batch_hull([cyl(web_r, tw, "y", pi_, q), cyl(web_r, tw, "y", po_, q)])
         leg = Manifold.batch_hull([box((4.0, leg_y, leg_z), (sx * (ps / 2 - 2.0), y_mid, z_top - leg_z / 2)),  # flush with plate top
-                                   box((leg_y, leg_y, leg_z), (pi_[0] - sx * 1.0, y_mid, pi_[2]))])
+                                   box((leg_y, leg_y, leg_z), (pi_[0] - sx * 1.0, y_mid, min(pi_[2], z_top - leg_z / 2)))])  # never above the plate top
         parts += [web, leg]
         holes += [cyl(pin_r, tw + 2, "y", pi_, 24), cyl(pin_r, tw + 2, "y", po_, 24)]
     for hx, hy in itertools.product((-hs, hs), (-hs, hs)):
@@ -211,7 +213,7 @@ def cradle_hardware(q=32):
 
 
 # ----------------------------------------------------------------------------- 4. central frame (body frame)
-def build_frame(q=32):
+def build_frame(q=32, standoffs=True):
     zb = G["z_levels_body_m"]
     cp, tp = [mm(x) for x in G["center_plate_m"]], [mm(x) for x in G["top_plate_m"]]
     cam = G["camera"]
@@ -220,7 +222,8 @@ def build_frame(q=32):
     s = mm(G["stack_hole_spacing_m"]) / 2
     z0, z1 = mm(zb["centre_plate_top"]), mm(zb["top_plate_bottom"])
     for sx, sy in itertools.product((-s, s), (-s, s)):
-        parts.append(cyl(mm(G["standoff_radius_m"]), z1 - z0, "z", (sx, sy, (z0 + z1) / 2), q))
+        if standoffs:
+            parts.append(cyl(mm(G["standoff_radius_m"]), z1 - z0, "z", (sx, sy, (z0 + z1) / 2), q))
         holes.append(cyl(1.6, mm(zb["top_plate_centre"]) - mm(zb["centre_plate"]) + 10, "z",
                          (sx, sy, (mm(zb["top_plate_centre"]) + mm(zb["centre_plate"])) / 2), 16))
     aw, at = (mm(x) for x in G["arm_section_m"])
@@ -269,7 +272,7 @@ def mass_props(tm, spec_mass, density=None):
            "bbox_min_m": (tm.bounds[0] / MM).tolist(), "bbox_max_m": (tm.bounds[1] / MM).tolist(),
            "bbox_size_m": (tm.extents / MM).tolist(), "material_density": density,
            "material_mass_kg": vol_mm3 * 1e-9 * density if density else None, "spec_mass_kg": spec_mass}
-    m_used = spec_mass if spec_mass else (vol_mm3 * 1e-9 * density)
+    m_used = (vol_mm3 * 1e-9 * density) if density else spec_mass  # Step 3: CAD material mass is the spec mass
     tm2 = tm.copy()
     tm2.density = 1.0
     I_unit = np.asarray(tm2.moment_inertia)  # mm^5 about the mesh centroid, density 1
@@ -301,6 +304,7 @@ def main():
     t_ccw, t_cw, t_cradle, t_frame = (to_trimesh(m) for m in (prop_ccw, prop_cw, cradle, frame))
 
     prop_mass = MB["prop_each"]["total_kg"]
+    t_frame_cf = to_trimesh(build_frame(standoffs=False))
     props = {
         "rolling_hoop (rim + tread)": mass_props(t_hoop, hb["rim_kg"] + hb["tread_kg"]),
         "rolling_hoop: CF rim": mass_props(t_rim, hb["rim_kg"], INP["cf_density"]),
@@ -309,13 +313,17 @@ def main():
         "toroidal_prop_ccw": mass_props(t_ccw, prop_mass, INP["prop_density"]),
         "toroidal_prop_cw": mass_props(t_cw, prop_mass, INP["prop_density"]),
         "central_frame": mass_props(t_frame, MB["groups_kg"]["frame"] - INP["frame_hardware_mass"], INP["cf_density"]),
+        "central_frame CF solid (no standoffs)": mass_props(t_frame_cf, None, INP["cf_density"]),
     }
     # fused hoop: inertia = sum of the two material shells, each scaled to its own spec mass
     hoop_I = np.array(props["rolling_hoop: CF rim"]["inertia_kg_m2"]) + np.array(props["rolling_hoop: TPU tread"]["inertia_kg_m2"])
     props["rolling_hoop (rim + tread)"].update({"inertia_kg_m2": hoop_I.tolist(),
                                                 "principal_inertia_kg_m2": sorted(np.linalg.eigvalsh(hoop_I).tolist()),
                                                 "note": "inertia = CF rim + TPU tread, each at its own spec mass"})
-    props["central_frame"]["note"] = "spec mass = frame group minus hardware (CF parts only); the CAD solid includes the standoffs at CF density"
+    props["central_frame"]["note"] = "includes the 4 standoffs at CF density (visual/collision solid); the spec uses the no-standoff CF solid"
+    for_spec = {k: {"mass_kg": props[src]["mass_used_kg"], "com_m": props[src]["com_m"], "inertia_kg_m2": props[src]["inertia_kg_m2"]}
+                for k, src in (("prop_ccw", "toroidal_prop_ccw"), ("prop_cw", "toroidal_prop_cw"), ("cradle", "rotor_cradle"),
+                               ("frame_cf", "central_frame CF solid (no standoffs)"))}
     files = [export_stl(t_hoop, "rolling_hoop.stl"), export_stl(t_cradle, "rotor_cradle.stl"),
              export_stl(t_ccw, "toroidal_prop_ccw.stl"), export_stl(t_cw, "toroidal_prop_cw.stl"),
              export_stl(t_frame, "central_frame.stl"), export_stl(t_rim, "rolling_hoop_rim_cf.stl"),
@@ -472,7 +480,9 @@ def main():
 
     out = {
         "date": str(date.today()), "generator": "cad/generate_parts.py", "units": "metres in STL; mm in *_mm fields",
-        "spec_version": S["meta"]["spec_version"], "files": files, "reloaded_stl_watertight": reloaded,
+        "spec_version": S["meta"]["spec_version"], "spec_inputs_hash": S["meta"].get("inputs_hash"),
+        "files": files, "reloaded_stl_watertight": reloaded,
+        "for_spec": for_spec,
         "part_frames": {
             "rolling_hoop.stl": "origin = hoop centre = rotor hub; hoop axis +y; free to spin about y (rim and tread fused)",
             "rolling_hoop_rim_cf.stl / rolling_hoop_tread_tpu.stl": "same frame, one material each (for two-material manufacturing)",
@@ -494,7 +504,8 @@ def main():
     (CAD / "cad_properties.json").write_text(json.dumps(out, indent=2) + "\n")
 
     # ---------------------------------------------------------------- preview
-    preview(world, Ry, h0, lens)
+    if "--no-preview" not in sys.argv:
+        preview(world, Ry, h0, lens)
 
     print(json.dumps({k: {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in p.items()
                           if kk in ("watertight", "volume_m3", "material_mass_kg", "spec_mass_kg", "spec_vs_material_mass_pct")}
