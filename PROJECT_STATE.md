@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-16 |
-| Current step | **Step 3 done; product-ad demo video made** (`analysis/demo/hybrid_drone_ad.mp4`). Waiting for Step 4. **Open decision:** hoop bearing damping (section 7). |
+| Current step | **Step 3 done; demo video made; build BOM and cost estimate made** (`docs/bom.md`). Waiting for Step 4. **Open decision:** hoop bearing damping (section 7). |
 | Branch | `claude/nifty-galileo-s4ewl9` |
 | Source of truth | `docs/specs.json` (from `docs/derive_specs.py`, spec v1.2.0, inputs hash `73c6cc8e2ab07765`). CAD (`cad/`) and Webots files (`webots/`) are generated from it. |
 
@@ -49,7 +49,7 @@
 
 | Path | Contents |
 |---|---|
-| `docs/` | `derive_specs.py`, `specs.json`, `specs.md` |
+| `docs/` | `derive_specs.py`, `specs.json`, `specs.md`; `bom.py` → `bom.md`, `bom.csv` (build bill of materials and cost) |
 | `cad/` | `generate_parts.py`, `cad_properties.json`, `assembly_preview.png`, and 7 watertight STLs in metres (`rolling_hoop`, `rolling_hoop_rim_cf`, `rolling_hoop_tread_tpu`, `rotor_cradle`, `toroidal_prop_ccw`, `toroidal_prop_cw`, `central_frame`) |
 | `webots/generate_webots.py` | Writes the PROTO and the world from the specs (added in Step 3; not in the original layout) |
 | `webots/protos/HybridToroidalDrone.proto` | Generated robot (R2023b+ syntax) |
@@ -150,6 +150,7 @@ The full list is in `docs/specs.md` section 12. Main ones:
   - camera FOV 120°.
 - **Realistic hoop-bearing damping:** 2e-6 N·m·s/rad (estimate). The demo arena uses it as an instance override (`hoopDamping 2e-06`); the outro of the video says so.
 - **Demo choreography values** (`ARENA_CHOREO` in `analysis/make_demo_video.py`: pop-up at x 7.8 m, 0.85 m pop-up height, 70% hop pulse for 0.10 s, 1.3 m hover, 6 s spin, 8 m fly-back) are presentation choices, not spec inputs.
+- **Build BOM prices** (`docs/bom.py`, seen 2026-12-16): retailer listings with source URLs, or estimates (custom carbon frame and rims, print-service parts, generic tools). Component weights there come from retailer listings, not measurements. All are assumptions until quoted and weighed.
 - **Motor caption "2207-class"** is the product class from the spec input sources; KV, thrust, rpm and TWR on screen come from `specs.json`.
 
 ## 7. Open items
@@ -159,6 +160,10 @@ The full list is in `docs/specs.md` section 12. Main ones:
 3. **Two-value friction:** anisotropic friction was not usable on Cylinder bounding objects (it locks lateral sliding), so the sim uses isotropic μ 0.5.
 4. **Not tested:** R2023b compatibility. The PROTO uses R2023b syntax (`EXTERNPROTO`, `Pose`) but was tested only on R2025a. The bench's contact-tracking API may need R2023b or later.
 5. Carried over: real toroidal-prop Ct/Cp data; landing loads on rollers; the requested drive/hover/payload/wind/endurance tests (Step 4+).
+6. **Design for manufacture (from the BOM):**
+   - The CAD frame arms are inclined 7.9° with level pads and cannot be cut from flat carbon plate. Proposed fix: a split-deck frame, with rear arms on the bottom deck and front arms on a deck 22.5 mm higher. This keeps the ±11.24 mm hub stagger but is a spec and CAD change.
+   - The carbon U-channel rim is a custom part that needs quotes.
+   - The spec has no video transmitter. The BOM's DJI O4 Air Unit adds 5.4 g.
 
 ## 8. Tooling and environment
 
@@ -175,6 +180,29 @@ The full list is in `docs/specs.md` section 12. Main ones:
   - Fonts: Inter (`fonts-inter`) when installed, else Webots' bundled fonts.
 
 ## 9. Change log (newest first)
+
+### Build bill of materials and cost (2026-12-16)
+
+User request: the cost of every part needed to build this drone for real, at its best capability for the first test flight.
+
+Created:
+
+- `docs/bom.py`: quantities, sizes and masses from `specs.json`; part choices and prices with sources; fit checks; mass and thrust-to-weight impact.
+- `docs/bom.md`, `docs/bom.csv`: generated.
+
+Computed by `docs/bom.py` (prices are assumptions; see section 6):
+
+| Quantity | Value |
+|---|---|
+| Total, all sections + 15% contingency | $2,286–$4,019 |
+| The drone itself (section A) | $859–$1,609 |
+| BOM-build all-up weight (listed component weights) | 585.8 g (+22.1 g vs spec) |
+| Thrust-to-weight at the spec 74.6% output limit / limit needed to keep 2.6 | 2.50 / 76.1% |
+| Hover throttle; endurance (mass scaling only) | 40.0%; about 8.2 min |
+| Prop tip to rim clearance | printed toroidal 8.00 mm and HQ 5x4.3x3 8.00 mm pass; Donut 5145 6.73 mm fails the 8 mm minimum |
+| ESC and battery margins | 16.7 A per motor uncapped vs 55 A ESC; 18.6C at the spec cap vs 120C pack |
+
+Modified: `PROJECT_STATE.md`.
 
 ### Demo video: product ad (2026-12-16)
 
