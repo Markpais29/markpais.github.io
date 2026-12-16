@@ -3,3 +3,5 @@ __pycache__/
 # Webots per-user files written next to worlds
 webots/worlds/.*.wbproj
 webots/worlds/.*.jpg
+# Demo video raw renders (regenerate with analysis/make_demo_video.py)
+analysis/demo/raw/

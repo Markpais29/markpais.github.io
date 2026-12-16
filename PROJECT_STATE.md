@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-15 |
-| Current step | **Step 3: Webots PROTO and test arena (done).** Waiting for Step 4. **Open decision:** hoop bearing damping (section 7). |
+| Last updated | 2026-12-16 |
+| Current step | **Step 3 done; product-ad demo video made** (`analysis/demo/hybrid_drone_ad.mp4`). Waiting for Step 4. **Open decision:** hoop bearing damping (section 7). |
 | Branch | `claude/nifty-galileo-s4ewl9` |
 | Source of truth | `docs/specs.json` (from `docs/derive_specs.py`, spec v1.2.0, inputs hash `73c6cc8e2ab07765`). CAD (`cad/`) and Webots files (`webots/`) are generated from it. |
 
@@ -54,8 +54,10 @@
 | `webots/generate_webots.py` | Writes the PROTO and the world from the specs (added in Step 3; not in the original layout) |
 | `webots/protos/HybridToroidalDrone.proto` | Generated robot (R2023b+ syntax) |
 | `webots/worlds/test_arena.wbt` | Generated 35 m arena |
-| `webots/controllers/hybrid_controller/hybrid_controller.py` | **Step 3 bring-up only**: enables devices and holds the motors at 0. Runs `analysis/step3_bench.py` when `HYBRID_BENCH` is set. `pid.py` and `mixer.py` come in Step 4. |
-| `analysis/` | Step 1: `verify_step1.py`, `step1_verification.json`, plots. Step 3: `verify_step3.py`, `step3_bench.py`, `step3_verification.json`, `step3_bench.png`, `step3_down_camera.png`, `step3_arena_view.png` |
+| `webots/worlds/demo_showcase.wbt`, `webots/worlds/demo_studio.wbt` | Generated demo worlds for the video (see section 8, "Demo video") |
+| `webots/controllers/hybrid_controller/hybrid_controller.py` | **Step 3 bring-up only**: enables devices and holds the motors at 0. Runs `analysis/step3_bench.py` when `HYBRID_BENCH` is set, `analysis/demo_showcase.py` when `HYBRID_DEMO` is set, and idles for any robot that is not a `HybridToroidalDrone` (the studio's "director" supervisor). `pid.py` and `mixer.py` come in Step 4. |
+| `analysis/` | Step 1: `verify_step1.py`, `step1_verification.json`, plots. Step 3: `verify_step3.py`, `step3_bench.py`, `step3_verification.json`, `step3_bench.png`, `step3_down_camera.png`, `step3_arena_view.png`. Demo: `make_demo_video.py`, `demo_studio.py`, `demo_showcase.py` |
+| `analysis/demo/` | `hybrid_drone_ad.mp4`, `hybrid_drone_ad_contact_sheet.png`, `edit_decision_list.json`. `raw/` (renders, telemetry, down-camera frames) is gitignored. |
 | `requirements.txt`, `.mcp.json`, `PROJECT_STATE.md`, `CLAUDE.md` | Tooling and state |
 
 ## 4. Coordinate conventions (locked)
@@ -69,7 +71,8 @@
 | PROTO paths | Meshes are referenced as `../../cad/<name>.stl` relative to `webots/protos/`, so the PROTO must stay at that location. |
 | Attitude | Roll about +x, pitch about +y, yaw about +z; R = Rz·Ry·Rx; +pitch = nose down (matches `InertialUnit`). |
 | Motors | M1 front-right CCW, M2 rear-right CW, M3 rear-left CCW, M4 front-left CW; devices `m1`…`m4`. CCW props: `toroidal_prop_ccw.stl` with `thrustConstants [+kT, 0]`. CW props: `toroidal_prop_cw.stl` with `[−kT, 0]`. `torqueConstants [+kQ, 0]` for all. |
-| Hoops | `HingeJoint` axis 0 1 0, anchor at the hub. Passive (no motor), `dampingConstant IS hoopDamping` (PROTO field). `PositionSensor` `hoop_m1`…`hoop_m4`. Solid DEFs `HOOP_M1`…`HOOP_M4`. |
+| Hoops | `HingeJoint` axis 0 1 0, anchor at the hub. Passive (no motor), `dampingConstant IS hoopDamping` (PROTO field). `PositionSensor` `hoop_m1`…`hoop_m4`. Solid DEFs `HOOP_M1`…`HOOP_M4`. Visual: CF rim + TPU tread meshes and 4 white tread marks at 90° (visual only, no physics). |
+| PROTO visuals | Colourway `LOOK` in `generate_webots.py` (appearance only). PROTO field `castShadows` (default FALSE; TRUE in the demo arena). |
 | Sensors | `imu`, `gyro`, `gps`, `accelerometer` at the CG. `down_camera`: 640×480, 120° FOV, looking along body −z (8° forward of nadir in the stance). |
 | Throttle | Thrust-normalized u = T/T_max. |
 | Inertia | About the CG, body axes, Webots `[Ixx Iyy Izz, Ixy Ixz Iyz]` with `centerOfMass`. |
@@ -128,7 +131,7 @@ Sources:
 | Spawn and settle (Webots-S3) | Pitch 8.0000°; hoops at −0.040 mm; max speed 0.0019 m/s; max ω 0.00002 rad/s; drift 0.0000 mm; 4/4 hoops in contact, 0 body contacts |
 | Sensors at rest (Webots-S3) | IMU (0.0, 8.0, 0.0)°; gyro 0; accelerometer (−1.365, 0, 9.715) m/s² as expected; GPS at the CG within 0.000 mm; camera 640×480 (mean 154.8, std 44.8); motors at spec maxVelocity; hoop sensors 0 |
 | Prop hop (Webots-S3) | 0.25 s pulse at 1.15× weight (mixer-balanced). Airborne 0.328 s, 36.9 mm. Pitch 8.00–8.39°, roll 0.00°, yaw rate 0.000. Touchdown −0.858 m/s, **rebound 0.00 mm**, back to 8.000° at rest. |
-| PID gains | None yet (Step 4). |
+| PID gains | None yet (Step 4). The demo choreography gains in `analysis/demo_showcase.py` are presentation-only, not Step 4 gains. |
 
 ## 6. Assumptions (unverified inputs)
 
@@ -145,7 +148,9 @@ The full list is in `docs/specs.md` section 12. Main ones:
   - grass Crr 0.08 off the track;
   - body-on-ground μ 0.6;
   - camera FOV 120°.
-- **Realistic hoop-bearing damping:** 2e-6 N·m·s/rad (estimate).
+- **Realistic hoop-bearing damping:** 2e-6 N·m·s/rad (estimate). The demo arena uses it as an instance override (`hoopDamping 2e-06`); the outro of the video says so.
+- **Demo choreography values** (`ARENA_CHOREO` in `analysis/make_demo_video.py`: pop-up at x 7.8 m, 0.85 m pop-up height, 70% hop pulse for 0.10 s, 1.3 m hover, 6 s spin, 8 m fly-back) are presentation choices, not spec inputs.
+- **Motor caption "2207-class"** is the product class from the spec input sources; KV, thrust, rpm and TWR on screen come from `specs.json`.
 
 ## 7. Open items
 
@@ -157,14 +162,65 @@ The full list is in `docs/specs.md` section 12. Main ones:
 
 ## 8. Tooling and environment
 
-- **Cloud environment `markpais.github.io`:** the setup script installs Webots R2025a, xvfb, `requirements.txt` and webotMCP. It is unproven until a fresh session starts.
+- **Cloud environment `markpais.github.io`:** the setup script installs Webots R2025a, xvfb, `requirements.txt` and webotMCP. **Proven** in a fresh session on 2026-12-16 (Webots, webotMCP and the Python packages were all present). The `webots` MCP tools load in cloud sessions.
 - **Run the arena:**
   - Headless bench: `python3 analysis/verify_step3.py` (~10 s).
   - In the GUI: open `webots/worlds/test_arena.wbt`. The bring-up controller keeps the motors off.
 - **Webots MCP** (`webots`, webotMCP): available in new sessions. In cloud sessions, start `Xvfb :99 &` first.
-- **Python:** 3.13, numpy, matplotlib, scipy, trimesh, manifold3d.
+- **Python:** 3.13, numpy, matplotlib, scipy, trimesh, manifold3d, Pillow; ffmpeg (libx264, AAC).
+- **Demo video:** `python3 analysis/make_demo_video.py` (renders both demo worlds headless at 1920×1080, 25 fps, then composes; about 35 min). `--compose` re-cuts from `analysis/demo/raw/` in a few minutes.
+  - Webots render quality (shadows, anti-aliasing, GTAO 2) is switched on in `~/.config/Cyberbotics/Webots-R2025a.conf` for the render only and restored afterwards.
+  - Movie recording works headless (Xvfb, no `--no-rendering`, no `--minimize`). `movieIsReady()` can read true before encoding starts, so `finish_movie()` waits on the file itself.
+  - The demo worlds use Webots asset-library PROTOs (`TexturedBackground`, `TexturedBackgroundLight`, `Asphalt`, `Grass`; R2025a URLs on raw.githubusercontent.com, downloaded once and cached). Non-HDR backgrounds such as `dawn_cloudy_empty` are rejected in R2025a.
+  - Fonts: Inter (`fonts-inter`) when installed, else Webots' bundled fonts.
 
 ## 9. Change log (newest first)
+
+### Demo video: product ad (2026-12-16)
+
+User request: "a demonstration video of all the cool features ... like a professional ad" (reference: a DJI ad on YouTube, which this session could not open).
+
+Output: `analysis/demo/hybrid_drone_ad.mp4` (1920×1080, 25 fps, H.264 + AAC, 88.5 s, 2212 frames, 63 MB; picture and score cut to the same beat grid, measured within half a frame).
+- Studio part: macro shots of the prop, hoop and motor; hero reveal; exploded view; 6 part spotlights with spec captions; reassembly; finale.
+- Arena part: parked stance, thrust-driven rolling, pop-up over the barrier, rolling touchdown, two micro-hop turns, takeoff, 360° yaw with the downward camera as picture-in-picture, fly-back over the barrier, landing in the stance.
+- Outro: spec grid and fine print.
+- Score synthesized in Python (120 BPM, every cut on a beat).
+
+Numbers shown on screen, from `specs.json` or produced by this Webots render (`analysis/demo/raw/arena.json`):
+
+| Quantity | Value | Source |
+|---|---|---|
+| Rolling top speed at 30% lift (demo damping 2e-6) | 1.967 m/s | Webots demo run |
+| Barrier clearance (lowest hoop over the barrier footprint minus 0.45 m) | 0.231 m, 0 barrier contacts | Webots demo run |
+| Two-hop U-turn | 174.0° | Webots demo run |
+| Max tilt in flight | 13.8° | Webots demo run |
+| Final pose | x 8.335 m, pitch 8.00°, 4 hoop contacts | Webots demo run |
+| TWR 2.6, hover 38.5% throttle, 8.7 min hover, AUW 563.6 g, Ø127 mm props, Ø150 mm hoops | | `specs.json` |
+
+`analysis/verify_step3.py` re-run after the PROTO visual changes: **25/25 pass**.
+
+Created:
+
+- `analysis/make_demo_video.py`: render (both worlds) + compose (edit list, grade, letterbox, type, HUD, picture-in-picture, score, encode).
+- `analysis/demo_showcase.py`: in-Webots arena choreography. A compact cascaded controller using the spec mixer; a shot-based camera with hard cuts; down-camera frames; telemetry JSON.
+- `analysis/demo_studio.py`: in-Webots studio choreography (turntable, exploded view, part fades, shot list with captions).
+- `webots/worlds/demo_showcase.wbt` (generated): arena with sky, asphalt, grass, road lines, shadows, `hoopDamping 2e-06`.
+- `webots/worlds/demo_studio.wbt` (generated): black HDR-lit stage with spot pools; every part is a movable `DEF P_*` Pose.
+- `analysis/demo/hybrid_drone_ad.mp4`, `analysis/demo/hybrid_drone_ad_contact_sheet.png`, `analysis/demo/edit_decision_list.json`
+
+Modified:
+
+- `webots/generate_webots.py`:
+  - `LOOK` colourway and shared shape helpers (battery band, camera lens, motor cap, tread marks);
+  - PROTO `castShadows` field;
+  - PROTO hoop visual now uses the rim + tread meshes;
+  - prop disc more transparent;
+  - `world(demo=True)`;
+  - `studio()`.
+- `webots/protos/HybridToroidalDrone.proto`, `webots/worlds/test_arena.wbt`: regenerated (visual changes only; physics unchanged).
+- `webots/controllers/hybrid_controller/hybrid_controller.py`: `HYBRID_DEMO` hook; idles for non-drone robots.
+- `.gitignore`: `analysis/demo/raw/`.
+- `PROJECT_STATE.md`
 
 ### Step 3: Webots PROTO and test arena (2026-12-15)
 

@@ -1,0 +1,358 @@
+{
+ "segments": [
+  {
+   "src": "black",
+   "dur": 2.0,
+   "caps": [
+    {
+     "style": "centre",
+     "title": "INTRODUCING",
+     "size": 40,
+     "weight": "light",
+     "tracking": 0.5,
+     "t_in": 0.3,
+     "t_out": 1.8
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "src": "studio",
+   "t0": 0.3,
+   "dur": 3.5,
+   "xfade": 0.5,
+   "at": 1.5
+  },
+  {
+   "src": "studio",
+   "t0": 4.3,
+   "dur": 3.5,
+   "at": 5.0
+  },
+  {
+   "src": "studio",
+   "t0": 8.3,
+   "dur": 2.0,
+   "at": 8.5
+  },
+  {
+   "src": "studio",
+   "t0": 10.5,
+   "dur": 6.0,
+   "flash": true,
+   "caps": [
+    {
+     "style": "centre",
+     "title": "HYBRID TOROIDAL DRONE",
+     "sub": "Flies. Rolls. Hops.",
+     "t_in": 0.5,
+     "t_out": 5.6,
+     "orange_sub": true,
+     "y": 784
+    }
+   ],
+   "at": 10.5
+  },
+  {
+   "src": "studio",
+   "t0": 16.5,
+   "dur": 6.0,
+   "caps": [
+    {
+     "title": "Engineered from one spec",
+     "sub": "Every dimension, mass and inertia generated from a single source",
+     "kicker": "DESIGN",
+     "t_in": 1.2,
+     "t_out": 5.8
+    }
+   ],
+   "at": 16.5
+  },
+  {
+   "src": "studio",
+   "t0": 22.5,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "Toroidal propellers",
+     "sub": "\u00d8127 mm \u00b7 3 closed loops \u00b7 6.0 g each",
+     "kicker": "01 / 06   PROPULSION",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 22.5
+  },
+  {
+   "src": "studio",
+   "t0": 25.0,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "Spokeless rolling hoops",
+     "sub": "\u00d8150 mm carbon rim \u00b7 TPU tread \u00b7 14.5 g \u00b7 8 mm tip clearance",
+     "kicker": "02 / 06   DRIVE",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 25.0
+  },
+  {
+   "src": "studio",
+   "t0": 27.5,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "Pinch-roller cradles",
+     "sub": "Four rollers at \u00b162\u00b0 hold each hoop \u00b7 all below the prop plane",
+     "kicker": "03 / 06   SUSPENSION",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 27.5
+  },
+  {
+   "src": "studio",
+   "t0": 30.0,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "1950 KV brushless",
+     "sub": "Thrust-to-weight 2.6 \u00b7 3.59 N per motor \u00b7 18006 rpm",
+     "kicker": "04 / 06   POWER",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 30.0
+  },
+  {
+   "src": "studio",
+   "t0": 32.5,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "Staggered carbon frame",
+     "sub": "\u00b111.2 mm arm drops \u00b7 8\u00b0 rolling stance \u00b7 226 mm diagonal",
+     "kicker": "05 / 06   STRUCTURE",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 32.5
+  },
+  {
+   "src": "studio",
+   "t0": 35.0,
+   "dur": 2.5,
+   "caps": [
+    {
+     "title": "4S 1500 mAh",
+     "sub": "8.7 min hover (model) \u00b7 downward camera, \u00b167\u00b0 clear view",
+     "kicker": "06 / 06   ENDURANCE",
+     "t_in": 0.2,
+     "t_out": 2.45
+    }
+   ],
+   "at": 35.0
+  },
+  {
+   "src": "studio",
+   "t0": 37.5,
+   "dur": 4.0,
+   "caps": [
+    {
+     "title": "563.6 g",
+     "sub": "all-up weight",
+     "kicker": "ALL-UP",
+     "t_in": 2.4,
+     "t_out": 4.0
+    }
+   ],
+   "at": 37.5
+  },
+  {
+   "src": "studio",
+   "t0": 42.0,
+   "dur": 4.0,
+   "caps": [
+    {
+     "style": "centre",
+     "title": "ON THE ROAD.  IN THE AIR.",
+     "size": 84,
+     "t_in": 0.6,
+     "t_out": 4.0,
+     "y": 834
+    }
+   ],
+   "dip_white_out": 0.5,
+   "at": 41.5
+  },
+  {
+   "src": "arena",
+   "t0": 0.20400000000000001,
+   "dur": 2.5,
+   "hud": true,
+   "flash_white_in": 0.6,
+   "caps": [
+    {
+     "kicker": "GROUND MODE",
+     "title": "Parks on four hoops",
+     "sub": "8\u00b0 nose-down rolling stance",
+     "t_in": 0.5
+    }
+   ],
+   "at": 45.5
+  },
+  {
+   "src": "arena",
+   "t0": 3.008,
+   "dur": 3.5,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "DRIVE",
+     "title": "Rolls on thrust alone",
+     "sub": "30% lift \u00b7 the stance tilts thrust forward \u00b7 2.0 m/s",
+     "t_in": 0.3
+    }
+   ],
+   "at": 48.0
+  },
+  {
+   "src": "arena",
+   "t0": 7.9719999999999995,
+   "dur": 3.5,
+   "hud": true,
+   "at": 51.5
+  },
+  {
+   "src": "arena",
+   "t0": 11.472,
+   "dur": 3.5,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "FLIGHT",
+     "title": "Pops up over obstacles",
+     "sub": "clears the 0.45 m wall by 0.23 m",
+     "t_in": 0.4
+    }
+   ],
+   "at": 55.0
+  },
+  {
+   "src": "arena",
+   "t0": 15.104,
+   "dur": 3.5,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "LANDING",
+     "title": "Touches down rolling",
+     "sub": "anti-bounce thrust ramp \u00b7 passive rolling stop",
+     "t_in": 0.3
+    }
+   ],
+   "at": 58.5
+  },
+  {
+   "src": "arena",
+   "t0": 20.472,
+   "dur": 2.0,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "STEERING",
+     "title": "Turns with micro-hops",
+     "sub": "two hops \u00b7 174\u00b0 U-turn",
+     "t_in": 0.3
+    }
+   ],
+   "at": 62.0
+  },
+  {
+   "src": "arena",
+   "t0": 22.944,
+   "dur": 3.0,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "TAKEOFF",
+     "title": "Lifts straight off the road",
+     "sub": "thrust-to-weight 2.6 \u00b7 hover at 38% throttle",
+     "t_in": 0.3
+    }
+   ],
+   "at": 64.0
+  },
+  {
+   "src": "arena",
+   "t0": 25.948,
+   "dur": 5.5,
+   "hud": true,
+   "pip": true,
+   "caps": [
+    {
+     "kicker": "AIR MODE",
+     "title": "A true 5-inch quad",
+     "sub": "8.7 min hover (model) \u00b7 360\u00b0 yaw",
+     "t_in": 0.4
+    }
+   ],
+   "at": 67.0
+  },
+  {
+   "src": "arena",
+   "t0": 35.048,
+   "dur": 3.5,
+   "hud": true,
+   "at": 72.5
+  },
+  {
+   "src": "arena",
+   "t0": 38.552,
+   "dur": 2.5,
+   "hud": true,
+   "caps": [
+    {
+     "kicker": "BACK ON THE ROAD",
+     "title": "Lands in its rolling stance",
+     "t_in": 0.3
+    }
+   ],
+   "at": 76.0
+  },
+  {
+   "src": "arena",
+   "t0": 41.428,
+   "dur": 2.5,
+   "hud": true,
+   "dip_black_out": 0.5,
+   "at": 78.5
+  },
+  {
+   "src": "outro",
+   "dur": 7.5,
+   "at": 81.0
+  }
+ ],
+ "on_screen_numbers": {
+  "stance": 8.0,
+  "lift": 30.0,
+  "v_roll": 1.9673268298112654,
+  "barrier_h": 0.45,
+  "clearance": 0.23084500413573222,
+  "uturn": 174.01509002750765,
+  "twr": 2.6,
+  "hover_thr": 38.4615,
+  "hover_min": 8.67594,
+  "auw": 563.645,
+  "prop_d": 127.0,
+  "hoop_d": 150.0,
+  "damp_demo": 2e-06,
+  "damp_spec": 0.0008
+ }
+}

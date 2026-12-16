@@ -26,3 +26,4 @@ This repository holds the hybrid air-ground drone project: a 5-inch quad with to
 - In cloud sessions on the `markpais.github.io` environment, the setup script installs Webots at `/opt/webots` and the webotMCP server at `/opt/webotMCP`.
 - Before using the `webots` MCP server (registered in `.mcp.json`), start a virtual display: `Xvfb :99 -screen 0 1280x720x24 &`.
 - Headless runs: `xvfb-run -a /opt/webots/webots --batch --mode=fast --no-rendering --stdout --stderr --minimize <world>`.
+- Demo video: `python3 analysis/make_demo_video.py` renders `webots/worlds/demo_studio.wbt` and `demo_showcase.wbt` (generated; never edit by hand) and composes `analysis/demo/hybrid_drone_ad.mp4`. Use `--compose` to re-cut from `analysis/demo/raw/` without re-rendering.
